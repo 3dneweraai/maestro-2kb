@@ -558,7 +558,9 @@ static void draw_lights(void) {
 #define NOTHING 255
 static const uint8_t WHITE[13] PROGMEM = {3, 5, 7, 8, 10, 12, 14, 15, 17, 19, 20, 22, 24};
 
-static uint16_t tune = 1;
+// The first tune after power-on. We chose which of its first 3000 to open with,
+// by its shape and by hand; every one after it comes as it comes.
+static uint16_t tune = 1531;
 static volatile uint16_t typing;
 static volatile uint8_t is_typed;
 

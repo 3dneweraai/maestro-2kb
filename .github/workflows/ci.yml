@@ -31,7 +31,7 @@ jobs:
       # Proves it, measures it, and the README has to say just that.
       - run: |
           make numbers
-          git diff --exit-code README.md docs
+          git diff --exit-code README.md README.pt-BR.md docs
       - run: make taste
       - uses: actions/upload-artifact@v7
         with:

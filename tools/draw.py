@@ -112,7 +112,7 @@ def lit(tune, after):
     """The notes of a tune, and how each head of the last layer looked at them
     to choose the one that comes after so many."""
     model, seen = maestro.Maestro(), []
-    model.heat = 14
+    model.heat = 15
     real = maestro.softmax
     maestro.softmax = lambda scores: seen.append(real(scores)) or seen[-1]
     try:
@@ -131,11 +131,11 @@ def lit(tune, after):
 
 def next_note(tune, after):
     model = maestro.Maestro()
-    model.heat = 14
+    model.heat = 15
     return model.tune(tune)[after]
 
 
-def attention(look, tune=1, after=20):
+def attention(look, tune=1531, after=24):
     notes, heads, asked = lit(tune, after)
     left, unit, width = 110, 8, 860
     total = sum(T.LENGTHS[d] for _, d, *_ in notes) + T.LENGTHS[asked[1]]

@@ -20,7 +20,7 @@ PHRASE = ("6000:key4,400 6500:key4,400 7000:key5,400 7500:key7,900 8500:key7,300
           "16000:key14,100 18000:key0,400 18450:key9,200 18700:key13,100 22000:key15,100")
 # A name, the program, seconds, the knob in millivolts, and what a person does.
 CASES = [
-    ("from power-on", "maestro", 25, 2500, ""),
+    ("from power-on", "maestro", 35, 2250, ""),
     ("strictest", "maestro", 30, 0, "100:65535"),
     ("wildest", "maestro", 30, 5000, "100:12345"),
     ("more and less", "maestro", 40, 1500, "200:4242 6000:more 7000:more 8000:more 12000:less"),

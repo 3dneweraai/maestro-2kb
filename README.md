@@ -1,5 +1,7 @@
 # Maestro 2KB
 
+**English** · [Português](README.pt-BR.md)
+
 **An Arduino Uno that composes music with a transformer, note by note, and plays it while it thinks.**
 
 [**▶ Run it in your browser**](https://paginas.leandroferreira.me/protobench/?open=3dneweraai/maestro-2kb), with no hardware, no account and nothing to install.
@@ -72,7 +74,7 @@ How sure each one is of the next note, in <!--n:tunes_last-->43<!--/n--> tunes t
 
 **Does it copy?** The longest stretch a tune of its own shares with any it learned from is <!--n:copied_median-->6<!--/n--> notes in the middle case, and <!--n:copied_most-->9<!--/n--> at most in 100 tunes. For real tunes it never saw, it is <!--n:copied_real_median-->6<!--/n-->, and <!--n:copied_real_most-->8<!--/n--> at most.
 
-**Is it good music?** It keeps time, stays in its key, and mostly sounds like a plain hymn. It has no plan for a whole tune, and now and then it rambles.
+**Is it good music?** It keeps time, stays in its key, and mostly sounds like a plain hymn. It has no plan for a whole tune, and now and then it rambles. The tune it opens with, number 1531, was picked by us among its first 3,000. The ones that follow come as they come.
 
 ## The proof
 
@@ -85,7 +87,7 @@ make tools    # a container with the compiler, simavr and numpy, once
 make prove
 ```
 
-In simavr, <!--n:notes_proved-->615<!--/n--> notes in <!--n:runs_proved-->10<!--/n--> runs are all equal: the knob from one end to the other, buttons pressed while it plays, phrases on the keypad, and the assembly against plain C.
+In simavr, <!--n:notes_proved-->627<!--/n--> notes in <!--n:runs_proved-->10<!--/n--> runs are all equal: the knob from one end to the other, buttons pressed while it plays, phrases on the keypad, and the assembly against plain C.
 
 `make taste` proves the two buttons. Three listeners that are programs, each with a taste of its own, teach eight chips each, and the music has to move their way.
 
