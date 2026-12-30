@@ -20,12 +20,62 @@ DARK = dict(page="#0d1117", ink="#efefef", soft="#9c9c9c", line="#3a3f46", faint
 FONT = "font-family=\"-apple-system,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif\""
 
 
+# What the drawings of README.pt-BR.md say.
+PORTUGUESE = {
+    "The 2,048 bytes of the chip, one square each, where they are":
+        "Os 2.048 bytes do chip, um quadrado para cada, no lugar em que estão",
+    "The 2048 bytes of memory of the chip": "Os 2048 bytes de memória do chip",
+    "What the attention remembers of 32 notes, in 2 layers": "O que a atenção guarda de 32 notas, em 2 camadas",
+    "What the two buttons taught it, and the way to it": "O que os botões ensinaram, e o caminho até lá",
+    "The note as the model sees it, and its chances": "A nota como o modelo a vê, e as chances dela",
+    "The notes on the display": "As notas do display",
+    "All other variables": "Todas as outras variáveis",
+    "The stack, at its deepest": "A pilha, no ponto mais fundo",
+    "Never used": "Nunca usados",
+    "What each head looked at to choose a note": "Para onde cada cabeça olhou para escolher uma nota",
+    "The notes": "As notas",
+    "Darker notes were looked at more": "As notas mais escuras receberam mais atenção",
+    "Lighter notes were looked at more": "As notas mais claras receberam mais atenção",
+    "How a note goes through the model": "Como uma nota passa pelo modelo",
+    "One note in, the next note out": "Entra uma nota, sai a próxima",
+    "Its pitch": "A altura", "Its length": "A duração", "a quarter": "semínima",
+    "Place in the bar": "No compasso", "third beat": "terceiro tempo", "C5": "Dó 5",
+    "32 numbers": "32 números", "Two times": "Duas vezes", "Self-attention": "Autoatenção",
+    "2 heads ask 32 notes": "2 cabeças perguntam a", "what matters now": "32 notas o que importa",
+    "Neurons": "Neurônios", "64, each looking": "64, cada um atento", "for one thing": "a uma coisa",
+    "The next pitch": "A próxima altura", "27 chances, a softmax": "27 chances, um softmax",
+    "and a roll of the die": "e um sorteio", "its row is added": "vai junto",
+    "And its length": "E a duração", "8 chances, knowing": "8 chances, sabendo", "the pitch": "a altura",
+    "The buzzer": "O buzzer", "plays it": "toca a nota", "and it goes back in": "e ela entra de novo",
+}
+
+
 class Sheet:
+    portuguese = False
+
     def __init__(self, width, height, look, title, about):
         self.look, self.width, self.height = look, width, height
+        title = self.said(title)
+        about = "" if self.portuguese else about
         self.out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
                     f'width="{width}" height="{height}" role="img" {FONT}>'
                     f"<title>{title}</title><desc>{about}</desc>"]
+
+    def said(self, words):
+        """Those words in the language of the drawing. A number with a comma in
+        it is written the other way around, and one with neither is as it is."""
+        if not self.portuguese:
+            return words
+        if words in PORTUGUESE:
+            return PORTUGUESE[words]
+        if not any(c.isalpha() for c in words):
+            return words.replace(",", ".")
+        for ours, theirs in (("Tune ", "Música "), (", note ", ", nota "),
+                             (": what it looked at to choose it", ": para onde olhou para escolhê-la"),
+                             ("Head ", "Cabeça "), ("the note it chose, ", "a nota escolhida, "),
+                             (", at ", ", com ")):
+            words = words.replace(ours, theirs)
+        return words
 
     def box(self, x, y, w, h, fill, r=0, line=None):
         stroke = f' stroke="{line}" stroke-width="1.5"' if line else ""
@@ -35,7 +85,7 @@ class Sheet:
     def text(self, x, y, words, size=14, ink="ink", at="start", bold=False):
         weight = ' font-weight="600"' if bold else ""
         self.out.append(f'<text x="{x:g}" y="{y:g}" font-size="{size}" fill="{self.look[ink]}" '
-                        f'text-anchor="{at}"{weight}>{words}</text>')
+                        f'text-anchor="{at}"{weight}>{self.said(words)}</text>')
 
     def path(self, d, ink="soft", width=1.5, arrow=False):
         self.out.append(f'<path d="{d}" fill="none" stroke="{self.look[ink]}" stroke-width="{width}" '
@@ -226,7 +276,8 @@ def model(look):
 
 def main(found, variables):
     out = ROOT / "docs"
-    for name, look in (("light", LIGHT), ("dark", DARK)):
-        (out / f"memory-{name}.svg").write_text(memory(look, found, variables))
-        (out / f"attention-{name}.svg").write_text(attention(look))
-        (out / f"model-{name}.svg").write_text(model(look))
+    for Sheet.portuguese, tongue in ((False, ""), (True, "-pt-BR")):
+        for name, look in (("light", LIGHT), ("dark", DARK)):
+            (out / f"memory-{name}{tongue}.svg").write_text(memory(look, found, variables))
+            (out / f"attention-{name}{tongue}.svg").write_text(attention(look))
+            (out / f"model-{name}{tongue}.svg").write_text(model(look))

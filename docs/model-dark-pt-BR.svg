@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 392" width="900" height="392" role="img" font-family="-apple-system,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"><title>Como uma nota passa pelo modelo</title><desc></desc>
+<text x="24" y="28" font-size="16" fill="#efefef" text-anchor="start" font-weight="600">Entra uma nota, sai a próxima</text>
+<rect x="24" y="56" width="130" height="50" rx="8" fill="#171c23" stroke="#3a3f46" stroke-width="1.5"/>
+<text x="89" y="78" font-size="14" fill="#efefef" text-anchor="middle" font-weight="600">A altura</text>
+<text x="89" y="96" font-size="12" fill="#9c9c9c" text-anchor="middle">Dó 5</text>
+<path d="M154,81L186,81L186,143L206,143" fill="none" stroke="#9c9c9c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="118" width="130" height="50" rx="8" fill="#171c23" stroke="#3a3f46" stroke-width="1.5"/>
+<text x="89" y="140" font-size="14" fill="#efefef" text-anchor="middle" font-weight="600">A duração</text>
+<text x="89" y="158" font-size="12" fill="#9c9c9c" text-anchor="middle">semínima</text>
+<path d="M154,143L206,143" fill="none" stroke="#9c9c9c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M206,143L198.0,147.5L198.0,138.5Z" fill="#9c9c9c"/>
+<rect x="24" y="180" width="130" height="50" rx="8" fill="#171c23" stroke="#3a3f46" stroke-width="1.5"/>
+<text x="89" y="202" font-size="14" fill="#efefef" text-anchor="middle" font-weight="600">No compasso</text>
+<text x="89" y="220" font-size="12" fill="#9c9c9c" text-anchor="middle">terceiro tempo</text>
+<path d="M154,205L186,205L186,143L206,143" fill="none" stroke="#9c9c9c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="218" cy="143" r="11" fill="#0d1117" stroke="#9c9c9c" stroke-width="1.5"/>
+<text x="218" y="148" font-size="15" fill="#efefef" text-anchor="middle">+</text>
+<path d="M230,143L262,143" fill="none" stroke="#9c9c9c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M262,143L254.0,147.5L254.0,138.5Z" fill="#9c9c9c"/>
+<text x="218" y="176" font-size="12" fill="#9c9c9c" text-anchor="middle">32 números</text>
+<rect x="262" y="48" width="390" height="190" rx="10" fill="none" stroke="#3a3f46" stroke-width="1.5"/>
+<text x="276" y="68" font-size="12" fill="#9c9c9c" text-anchor="start">Duas vezes</text>
+<rect x="280" y="82" width="160" height="122" rx="8" fill="#171c23" stroke="#338ced" stroke-width="1.5"/>
+<text x="360" y="140" font-size="14" fill="#efefef" text-anchor="middle" font-weight="600">Autoatenção</text>
+<text x="360" y="158" font-size="12" fill="#9c9c9c" text-anchor="middle">2 cabeças perguntam a</text>
+<text x="360" y="174" font-size="12" fill="#9c9c9c" text-anchor="middle">32 notas o que importa</text>
+<path d="M440,143L474,143" fill="none" stroke="#9c9c9c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M474,143L466.0,147.5L466.0,138.5Z" fill="#9c9c9c"/>
+<rect x="474" y="82" width="160" height="122" rx="8" fill="#171c23" stroke="#338ced" stroke-width="1.5"/>
+<text x="554" y="140" font-size="14" fill="#efefef" text-anchor="middle" font-weight="600">Neurônios</text>
+<text x="554" y="158" font-size="12" fill="#9c9c9c" text-anchor="middle">64, cada um atento</text>
+<text x="554" y="174" font-size="12" fill="#9c9c9c" text-anchor="middle">a uma coisa</text>
+<path d="M652,143L690,143" fill="none" stroke="#9c9c9c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M690,143L682.0,147.5L682.0,138.5Z" fill="#9c9c9c"/>
+<rect x="690" y="82" width="186" height="122" rx="8" fill="#171c23" stroke="#e76624" stroke-width="1.5"/>
+<text x="783" y="140" font-size="14" fill="#efefef" text-anchor="middle" font-weight="600">A próxima altura</text>
+<text x="783" y="158" font-size="12" fill="#9c9c9c" text-anchor="middle">27 chances, um softmax</text>
+<text x="783" y="174" font-size="12" fill="#9c9c9c" text-anchor="middle">e um sorteio</text>
+<path d="M783,204L783,272" fill="none" stroke="#9c9c9c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M783,272L778.5,264.0L787.5,264.0Z" fill="#9c9c9c"/>
+<text x="795" y="243" font-size="12" fill="#9c9c9c" text-anchor="start">vai junto</text>
+<rect x="690" y="272" width="186" height="96" rx="8" fill="#171c23" stroke="#e76624" stroke-width="1.5"/>
+<text x="783" y="317" font-size="14" fill="#efefef" text-anchor="middle" font-weight="600">E a duração</text>
+<text x="783" y="335" font-size="12" fill="#9c9c9c" text-anchor="middle">8 chances, sabendo</text>
+<text x="783" y="351" font-size="12" fill="#9c9c9c" text-anchor="middle">a altura</text>
+<path d="M690,320L440,320" fill="none" stroke="#9c9c9c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M440,320L448.0,315.5L448.0,324.5Z" fill="#9c9c9c"/>
+<rect x="280" y="282" width="160" height="76" rx="8" fill="#171c23" stroke="#00a888" stroke-width="1.5"/>
+<text x="360" y="317" font-size="14" fill="#efefef" text-anchor="middle" font-weight="600">O buzzer</text>
+<text x="360" y="335" font-size="12" fill="#9c9c9c" text-anchor="middle">toca a nota</text>
+<path d="M280,320L89,320L89,232" fill="none" stroke="#9c9c9c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M89,232L93.5,240.0L84.5,240.0Z" fill="#9c9c9c"/>
+<text x="104" y="310" font-size="12" fill="#9c9c9c" text-anchor="start">e ela entra de novo</text>
+</svg>

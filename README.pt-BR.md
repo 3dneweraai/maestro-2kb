@@ -35,8 +35,8 @@ Ninguém digitou esses números. `make numbers` mede tudo no [simavr](https://gi
 ## Como um transformer cabe em 2 KB
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/model-dark.svg">
-  <img alt="Uma nota é a soma da sua altura, da sua duração e do seu lugar no compasso. Ela passa duas vezes por atenção e neurônios. O que sai escolhe a próxima altura e, depois, a duração." src="docs/model-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/model-dark-pt-BR.svg">
+  <img alt="Uma nota é a soma da sua altura, da sua duração e do seu lugar no compasso. Ela passa duas vezes por atenção e neurônios. O que sai escolhe a próxima altura e, depois, a duração." src="docs/model-light-pt-BR.svg">
 </picture>
 
 **Uma nota é um passo só, e não dois.** A altura, a duração e o lugar no compasso entram juntos, em uma linha de 32 números. Assim, lembrar 32 notas custa 32 linhas, e o modelo pensa uma vez para cada nota que você ouve.
@@ -44,8 +44,8 @@ Ninguém digitou esses números. `make numbers` mede tudo no [simavr](https://gi
 **Os pesos ficam na flash.** Na memória fica só o que muda, e a maior parte disso é o que a atenção guarda: para cada uma das 32 notas, em cada camada, uma etiqueta pela qual ela é encontrada e o que ela tem a dizer.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/memory-dark.svg">
-  <img alt="Um mapa dos 2.048 bytes do chip, um quadrado para cada: metade é a memória da atenção, e quase um quarto nunca é usado." src="docs/memory-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/memory-dark-pt-BR.svg">
+  <img alt="Um mapa dos 2.048 bytes do chip, um quadrado para cada: metade é a memória da atenção, e quase um quarto nunca é usado." src="docs/memory-light-pt-BR.svg">
 </picture>
 
 **Ele foi treinado na aritmética em que roda.** Nenhum número com vírgula chega ao chip, e nada é convertido no fim: o treino já usa os números inteiros do chip, com seus arredondamentos e limites.
@@ -55,8 +55,8 @@ Ninguém digitou esses números. `make numbers` mede tudo no [simavr](https://gi
 Esta é a atenção trabalhando. Para escolher a nota laranja, cada cabeça olhou para trás na frase, e não para as mesmas notas:
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/attention-dark.svg">
-  <img alt="Uma frase que ele compôs e, embaixo de cada nota, quanto cada uma das duas cabeças olhou para ela." src="docs/attention-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/attention-dark-pt-BR.svg">
+  <img alt="Uma frase que ele compôs e, embaixo de cada nota, quanto cada uma das duas cabeças olhou para ela." src="docs/attention-light-pt-BR.svg">
 </picture>
 
 Está tudo em [`maestro.c`](maestro.c), em C comum, com um laço em assembly. Comece por `think`; `attend` é a atenção, em cerca de 30 linhas.
