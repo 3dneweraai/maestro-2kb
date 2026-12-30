@@ -69,6 +69,40 @@ def variables():
     return sorted(out)
 
 
+# The names of the parts in the README in Portuguese.
+PORTUGUESE = {
+    "Arduino Uno R3, with its USB cable": "Arduino Uno R3, com o cabo USB",
+    "Breadboard, 400 points": "Protoboard de 400 furos",
+    "Membrane keypad 4 × 4": "Teclado de membrana 4 × 4",
+    "OLED display 128 × 64, I²C (SSD1306)": "Display OLED 128 × 64, I²C (SSD1306)",
+    "Potentiometer 10 kΩ": "Potenciômetro de 10 kΩ",
+    "Push button": "Botão de apertar",
+    "Resistor 100 Ω": "Resistor de 100 Ω", "Resistor 470 Ω": "Resistor de 470 Ω",
+    "Passive buzzer": "Buzzer passivo",
+    "Light stick, 8 × WS2812B": "Fita de luzes, 8 × WS2812B",
+    "Jumper wires, male to male": "Fios jumper, macho com macho",
+    "Jumper wires, male to female": "Fios jumper, macho com fêmea",
+    "How many": "Quantos", "What": "O quê", "Part": "Peça", "Leg": "Perna", "Hole": "Furo",
+    "Goes to": "Vai para", "Keypad": "Teclado", "Potentiometer": "Potenciômetro",
+    "Button": "Botão", "Buzzer": "Buzzer", "Lights": "Luzes",
+}
+KINDS = {"KP": "Keypad", "OLED": "Display", "R1": "Potentiometer", "S": "Button", "R": "Resistor",
+         "B": "Buzzer", "PX": "Lights"}
+
+
+def tables(bench, says):
+    """What to buy and how to wire it, as Protobench tells them."""
+    buy = [f"| {says('How many')} | {says('What')} |", "| ---: | --- |"]
+    buy += [f"| {b['count']} | {says(b['name'])} |" for b in bench["buy"]]
+    wire = [f"| {says('Part')} | {says('Leg')} | {says('Hole')} | {says('Goes to')} |",
+            "| --- | --- | --- | --- |"]
+    for leg in bench["wiring"]["legs"]:
+        part, _, name = leg["leg"].partition(".")
+        kind = KINDS.get(part) or KINDS[part.rstrip("0123456789")]
+        wire.append(f"| {says(kind)} {part} | {name} | {leg['in']} | {', '.join(leg['joined_to'])} |")
+    return {"buy": "\n".join(buy), "wire": "\n".join(wire)}
+
+
 def written(value):
     return f"{value:,}" if isinstance(value, int) else f"{value:,.0f}" if value >= 1000 else f"{value:g}"
 
@@ -79,13 +113,19 @@ def main():
         found[name] = round(value, 2) if isinstance(value, float) else value
     (ROOT / "docs").mkdir(exist_ok=True)
     (ROOT / "docs" / "numbers.json").write_text(json.dumps(found, indent=2) + "\n")
+    bench = json.loads((ROOT / "docs" / "bench.json").read_text())
+    found |= bench["numbers"]
     for name, value in found.items():
         print(f"{name:20} {written(value)}")
     for page in [*ROOT.glob("README*.md"), *(ROOT / "docs").glob("*.md")]:
         text = page.read_text()
         comma = (lambda t: t.translate(str.maketrans(",.", ".,"))) if "pt-BR" in page.name else str
-        page.write_text(MARK.sub(
-            lambda m: f"<!--n:{m[1]}-->{comma(written(found[m[1]]))}<!--/n-->", text))
+        text = MARK.sub(lambda m: f"<!--n:{m[1]}-->{comma(written(found[m[1]]))}<!--/n-->", text)
+        says = (lambda t: PORTUGUESE.get(t, t)) if "pt-BR" in page.name else str
+        for name, table in tables(bench, says).items():
+            text = re.sub(rf"(?s)<!--t:{name}-->.*?<!--/t-->",
+                          lambda _: f"<!--t:{name}-->\n\n{table}\n\n<!--/t-->", text)
+        page.write_text(text)
     draw.main(found, variables())
 
 

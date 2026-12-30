@@ -6,8 +6,8 @@ It speaks to `protobench mcp`, by the Model Context Protocol, and
   - asks its checker what is wrong with the circuit, which has to be nothing;
   - plays tunes, turns the knob, presses the buttons and the keys, and compares
     each note the serial port tells with the reference;
-  - leaves in build/protobench the schematic, the shopping list, how to wire
-    it, the memory the chip used, and a picture.
+  - writes schematic.svg, and in docs/bench.json what to buy, how to wire it and
+    how many notes it proved, which the README is filled from.
 """
 
 import base64
@@ -113,6 +113,13 @@ class Bench:
         return said + "\n", told
 
 
+def keep(schematic, shopping, numbers):
+    # The netlist comes first, and then the drawing.
+    (ROOT / "schematic.svg").write_text(schematic[schematic.index("<svg"):].rstrip() + "\n")
+    (ROOT / "docs" / "bench.json").write_text(
+        json.dumps({"numbers": numbers, **shopping}, indent=1, ensure_ascii=False) + "\n")
+
+
 def main():
     bench = Bench(sys.argv[1] if len(sys.argv) > 1 else "protobench")
     OUT.mkdir(parents=True, exist_ok=True)
@@ -126,7 +133,7 @@ def main():
     print(f"The checker of Protobench finds nothing wrong, with {len(found['problems'])} notes")
     (OUT / "check.json").write_text(text)
 
-    total = 0
+    total = runs = 0
     for name, steps in CASES.items():
         begun = time.time()
         said, told = bench.play(steps)
@@ -142,16 +149,18 @@ def main():
         print(f"{name}: {tunes} tunes, {notes} notes, {presses} presses, all as the reference "
               f"({lasted:.0f} s of music in {spent:.0f} s)")
         total += notes
+        runs += 1
     print(f"{total} notes heard from Protobench, {total} equal to the reference")
 
     text, pictures = bench.call("run", steps=[{"ms": 9000}, {"read": ["stack"]}], picture=True)
     (OUT / "stack.txt").write_text(text)
-    print(re.search(r"(?m)^.*stack.*$", text)[0].strip())
+    stack = re.search(r"the stack holds \d+ bytes, and (\d+) at most", text)
+    print(stack[0])
     for picture in pictures:
         (OUT / "bench.png").write_bytes(picture)
-    (OUT / "shopping.json").write_text(bench.call("shopping")[0])
-    drawn = bench.call("schematic")[0]
-    (OUT / "schematic.json").write_text(drawn)
+    keep(bench.call("schematic")[0], json.loads(bench.call("shopping")[0]),
+         {"bench_notes": total, "bench_runs": runs, "bench_stack": int(stack[1]),
+          "bench_problems": len(found["problems"])})
 
 
 if __name__ == "__main__":

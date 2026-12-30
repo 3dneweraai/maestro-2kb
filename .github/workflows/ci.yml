@@ -96,10 +96,14 @@ jobs:
           mkdir -p ~/protobench
           cp source/target/release/protobench ~/protobench/
       - run: ~/protobench/protobench --version
-      - run: python3 tools/protobench.py ~/protobench/protobench
+      # What to buy, how to wire it, the schematic and the numbers of the README
+      # are the ones it tells.
       - run: |
-          ~/protobench/protobench shot build/protobench/preview.png project.json --at 9000 --size 960x600 --day
-          ~/protobench/protobench shot build/protobench/night.png project.json --at 9000 --size 1600x1000
+          python3 tools/protobench.py ~/protobench/protobench
+          git diff --exit-code schematic.svg docs/bench.json
+      - run: |
+          ~/protobench/protobench shot build/protobench/preview.png project.json --at 9000 --size 2400x1500 --day
+          ~/protobench/protobench shot build/protobench/night.png project.json --at 9000 --size 2400x1500
       - if: always()
         uses: actions/upload-artifact@v7
         with:

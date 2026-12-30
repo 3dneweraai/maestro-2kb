@@ -2,6 +2,8 @@
 
 [English](README.md) · **Português**
 
+<img alt="Um Arduino Uno ligado a uma protoboard com três botões e um buzzer, a um display que desenha uma melodia, a um teclado e a uma fita de luzes, na bancada do Protobench" src="docs/cover.png">
+
 **Um Arduino Uno que compõe música com um transformer, nota por nota, e toca enquanto pensa.**
 
 [**▶ Rode no navegador**](https://paginas.leandroferreira.me/protobench/?open=3dneweraai/maestro-2kb), sem placa, sem conta e sem instalar nada.
@@ -89,23 +91,78 @@ make prove
 
 No simavr, <!--n:notes_proved-->627<!--/n--> notas em <!--n:runs_proved-->10<!--/n--> execuções são todas iguais: o botão giratório de uma ponta à outra, botões apertados durante a música, frases no teclado, e o assembly contra o C comum.
 
+Uma terceira máquina concorda. O [Protobench](https://github.com/3dneweraai/protobench) tem um motor próprio para esse chip, e a bancada inteira roda nele: <!--n:bench_notes-->135<!--/n--> notas em <!--n:bench_runs-->5<!--/n--> execuções, todas iguais também. A pilha chega a <!--n:bench_stack-->203<!--/n--> bytes no máximo, e o verificador dele encontra <!--n:bench_problems-->0<!--/n--> problemas no circuito. O [CI](.github/workflows/ci.yml) compila o Protobench a partir do código e repete isso a cada mudança. Também treina o modelo do zero e prova o chip com os pesos novos.
+
 `make taste` prova os dois botões. Três ouvintes que são programas, cada um com seu gosto, ensinam oito chips cada um, e a música tem que ir para o lado deles.
 
 **O que ainda não está provado:** ninguém rodou em um Uno de verdade. Se você rodar, [conte](https://github.com/3dneweraai/maestro-2kb/issues) o que ouviu.
 
 ## Monte de verdade
 
-Um Arduino Uno, um buzzer passivo, um display SSD1306 de 128×64 com I²C, uma fita de oito luzes WS2812, um teclado 4×4, um potenciômetro de 10 kΩ, três botões e dois resistores, de 100 Ω e de 470 Ω.
+O que comprar, na lista que o Protobench tira da bancada:
 
-| Pino | Vai para |
-| --- | --- |
-| D9 | o buzzer, por 100 Ω |
-| D6 | os dados da fita, por 470 Ω |
-| A4, A5 | SDA e SCL do display |
-| A0 | a perna do meio do potenciômetro |
-| A1, A2, D12 | os botões *mais*, *menos* e *próxima*, ao GND |
-| D2, D3, D4, D5 | as linhas do teclado, de cima para baixo |
-| D7, D8, D10, D11 | as colunas, da esquerda para a direita |
+<!--t:buy-->
+
+| Quantos | O quê |
+| ---: | --- |
+| 1 | Arduino Uno R3, com o cabo USB |
+| 1 | Protoboard de 400 furos |
+| 1 | Teclado de membrana 4 × 4 |
+| 1 | Display OLED 128 × 64, I²C (SSD1306) |
+| 1 | Potenciômetro de 10 kΩ |
+| 3 | Botão de apertar |
+| 1 | Resistor de 100 Ω |
+| 1 | Buzzer passivo |
+| 1 | Resistor de 470 Ω |
+| 1 | Fita de luzes, 8 × WS2812B |
+| 36 | Fios jumper, macho com macho |
+| 4 | Fios jumper, macho com fêmea |
+
+<!--/t-->
+
+<details>
+<summary><b>Como ligar, perna por perna</b></summary>
+
+<!--t:wire-->
+
+| Peça | Perna | Furo | Vai para |
+| --- | --- | --- | --- |
+| Teclado KP1 | R1 | h1 | D2 |
+| Teclado KP1 | R2 | h2 | D3 |
+| Teclado KP1 | R3 | h3 | D4 |
+| Teclado KP1 | R4 | h4 | D5 |
+| Teclado KP1 | C1 | h5 | D7 |
+| Teclado KP1 | C2 | h6 | D8 |
+| Teclado KP1 | C3 | h7 | D10 |
+| Teclado KP1 | C4 | h8 | D11 |
+| Display OLED1 | GND | c2 | GND |
+| Display OLED1 | VCC | c3 | 5V |
+| Display OLED1 | SCL | c4 | A5 |
+| Display OLED1 | SDA | c5 | A4 |
+| Potenciômetro R1 | 1 | c8 | GND |
+| Potenciômetro R1 | OUT | c9 | A0 |
+| Potenciômetro R1 | 2 | c10 | 5V |
+| Botão S1 | 1 | f13 | A1 |
+| Botão S1 | 2 | e13 | GND |
+| Botão S2 | 1 | f16 | A2 |
+| Botão S2 | 2 | e16 | GND |
+| Botão S3 | 1 | f19 | D12 |
+| Botão S3 | 2 | e19 | GND |
+| Resistor R2 | 1 | f22 | D9 |
+| Resistor R2 | 2 | e22 | B1.+ |
+| Buzzer B1 | + | c22 | R2.2 |
+| Buzzer B1 | - | c25 | GND |
+| Resistor R3 | 1 | f28 | D6 |
+| Resistor R3 | 2 | e28 | PX1.DIN |
+| Luzes PX1 | VCC | c27 | 5V |
+| Luzes PX1 | DIN | c28 | R3.2 |
+| Luzes PX1 | GND | c29 | GND |
+
+<!--/t-->
+
+</details>
+
+<img alt="O esquema do circuito" src="schematic.svg" width="620">
 
 O `maestro.hex` está pronto para ser gravado. Para compilar na IDE do Arduino, coloque `maestro.c` em uma pasta chamada `maestro`, com o nome `maestro.ino`.
 

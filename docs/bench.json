@@ -1,0 +1,474 @@
+{
+ "numbers": {
+  "bench_notes": 135,
+  "bench_runs": 5,
+  "bench_stack": 203,
+  "bench_problems": 0
+ },
+ "buy": [
+  {
+   "count": 1,
+   "kind": "uno",
+   "name": "Arduino Uno R3, with its USB cable"
+  },
+  {
+   "count": 1,
+   "kind": "breadboard",
+   "name": "Breadboard, 400 points"
+  },
+  {
+   "count": 1,
+   "for": [
+    "KP1"
+   ],
+   "kind": "keypad",
+   "name": "Membrane keypad 4 × 4"
+  },
+  {
+   "count": 1,
+   "for": [
+    "OLED1"
+   ],
+   "kind": "oled",
+   "name": "OLED display 128 × 64, I²C (SSD1306)"
+  },
+  {
+   "count": 1,
+   "for": [
+    "R1"
+   ],
+   "kind": "potentiometer",
+   "name": "Potentiometer 10 kΩ",
+   "value": "10 kΩ"
+  },
+  {
+   "count": 3,
+   "for": [
+    "S1",
+    "S2",
+    "S3"
+   ],
+   "kind": "button",
+   "name": "Push button"
+  },
+  {
+   "count": 1,
+   "for": [
+    "R2"
+   ],
+   "kind": "resistor",
+   "name": "Resistor 100 Ω",
+   "value": "100 Ω"
+  },
+  {
+   "count": 1,
+   "for": [
+    "B1"
+   ],
+   "kind": "passive_buzzer",
+   "name": "Passive buzzer"
+  },
+  {
+   "count": 1,
+   "for": [
+    "R3"
+   ],
+   "kind": "resistor",
+   "name": "Resistor 470 Ω",
+   "value": "470 Ω"
+  },
+  {
+   "count": 1,
+   "for": [
+    "PX1"
+   ],
+   "kind": "ws2812",
+   "name": "Light stick, 8 × WS2812B"
+  },
+  {
+   "colors": {
+    "black": 8,
+    "blue": 3,
+    "brown": 1,
+    "gray": 1,
+    "green": 3,
+    "orange": 2,
+    "purple": 2,
+    "red": 5,
+    "yellow": 3
+   },
+   "count": 36,
+   "for": [
+    "KP1"
+   ],
+   "kind": "jumper",
+   "name": "Jumper wires, male to male",
+   "value": "male-male"
+  },
+  {
+   "count": 4,
+   "for": [
+    "OLED1"
+   ],
+   "kind": "jumper",
+   "name": "Jumper wires, male to female",
+   "value": "male-female"
+  }
+ ],
+ "wiring": {
+  "legs": [
+   {
+    "in": "h1",
+    "joined_to": [
+     "D2"
+    ],
+    "leg": "KP1.R1"
+   },
+   {
+    "in": "h2",
+    "joined_to": [
+     "D3"
+    ],
+    "leg": "KP1.R2"
+   },
+   {
+    "in": "h3",
+    "joined_to": [
+     "D4"
+    ],
+    "leg": "KP1.R3"
+   },
+   {
+    "in": "h4",
+    "joined_to": [
+     "D5"
+    ],
+    "leg": "KP1.R4"
+   },
+   {
+    "in": "h5",
+    "joined_to": [
+     "D7"
+    ],
+    "leg": "KP1.C1"
+   },
+   {
+    "in": "h6",
+    "joined_to": [
+     "D8"
+    ],
+    "leg": "KP1.C2"
+   },
+   {
+    "in": "h7",
+    "joined_to": [
+     "D10"
+    ],
+    "leg": "KP1.C3"
+   },
+   {
+    "in": "h8",
+    "joined_to": [
+     "D11"
+    ],
+    "leg": "KP1.C4"
+   },
+   {
+    "in": "c2",
+    "joined_to": [
+     "GND"
+    ],
+    "leg": "OLED1.GND"
+   },
+   {
+    "in": "c3",
+    "joined_to": [
+     "5V"
+    ],
+    "leg": "OLED1.VCC"
+   },
+   {
+    "in": "c4",
+    "joined_to": [
+     "A5"
+    ],
+    "leg": "OLED1.SCL"
+   },
+   {
+    "in": "c5",
+    "joined_to": [
+     "A4"
+    ],
+    "leg": "OLED1.SDA"
+   },
+   {
+    "in": "c8",
+    "joined_to": [
+     "GND"
+    ],
+    "leg": "R1.1"
+   },
+   {
+    "in": "c9",
+    "joined_to": [
+     "A0"
+    ],
+    "leg": "R1.OUT"
+   },
+   {
+    "in": "c10",
+    "joined_to": [
+     "5V"
+    ],
+    "leg": "R1.2"
+   },
+   {
+    "in": "f13",
+    "joined_to": [
+     "A1"
+    ],
+    "leg": "S1.1"
+   },
+   {
+    "in": "e13",
+    "joined_to": [
+     "GND"
+    ],
+    "leg": "S1.2"
+   },
+   {
+    "in": "f16",
+    "joined_to": [
+     "A2"
+    ],
+    "leg": "S2.1"
+   },
+   {
+    "in": "e16",
+    "joined_to": [
+     "GND"
+    ],
+    "leg": "S2.2"
+   },
+   {
+    "in": "f19",
+    "joined_to": [
+     "D12"
+    ],
+    "leg": "S3.1"
+   },
+   {
+    "in": "e19",
+    "joined_to": [
+     "GND"
+    ],
+    "leg": "S3.2"
+   },
+   {
+    "in": "f22",
+    "joined_to": [
+     "D9"
+    ],
+    "leg": "R2.1"
+   },
+   {
+    "in": "e22",
+    "joined_to": [
+     "B1.+"
+    ],
+    "leg": "R2.2"
+   },
+   {
+    "in": "c22",
+    "joined_to": [
+     "R2.2"
+    ],
+    "leg": "B1.+"
+   },
+   {
+    "in": "c25",
+    "joined_to": [
+     "GND"
+    ],
+    "leg": "B1.-"
+   },
+   {
+    "in": "f28",
+    "joined_to": [
+     "D6"
+    ],
+    "leg": "R3.1"
+   },
+   {
+    "in": "e28",
+    "joined_to": [
+     "PX1.DIN"
+    ],
+    "leg": "R3.2"
+   },
+   {
+    "in": "c27",
+    "joined_to": [
+     "5V"
+    ],
+    "leg": "PX1.VCC"
+   },
+   {
+    "in": "c28",
+    "joined_to": [
+     "R3.2"
+    ],
+    "leg": "PX1.DIN"
+   },
+   {
+    "in": "c29",
+    "joined_to": [
+     "GND"
+    ],
+    "leg": "PX1.GND"
+   }
+  ],
+  "wires": [
+   {
+    "color": "brown",
+    "from": "D2",
+    "to": "j1"
+   },
+   {
+    "color": "red",
+    "from": "D3",
+    "to": "j2"
+   },
+   {
+    "color": "orange",
+    "from": "D4",
+    "to": "j3"
+   },
+   {
+    "color": "yellow",
+    "from": "D5",
+    "to": "j4"
+   },
+   {
+    "color": "green",
+    "from": "D7",
+    "to": "j5"
+   },
+   {
+    "color": "blue",
+    "from": "D8",
+    "to": "j6"
+   },
+   {
+    "color": "purple",
+    "from": "D10",
+    "to": "j7"
+   },
+   {
+    "color": "gray",
+    "from": "D11",
+    "to": "j8"
+   },
+   {
+    "color": "green",
+    "from": "A1",
+    "to": "j13"
+   },
+   {
+    "color": "orange",
+    "from": "A2",
+    "to": "j16"
+   },
+   {
+    "color": "blue",
+    "from": "D12",
+    "to": "j19"
+   },
+   {
+    "color": "yellow",
+    "from": "D9",
+    "to": "j22"
+   },
+   {
+    "color": "purple",
+    "from": "D6",
+    "to": "j28"
+   },
+   {
+    "color": "yellow",
+    "from": "A0",
+    "to": "a9"
+   },
+   {
+    "color": "green",
+    "from": "A5",
+    "to": "a4"
+   },
+   {
+    "color": "blue",
+    "from": "A4",
+    "to": "a5"
+   },
+   {
+    "color": "black",
+    "from": "a2",
+    "to": "B-2"
+   },
+   {
+    "color": "red",
+    "from": "a3",
+    "to": "B+3"
+   },
+   {
+    "color": "black",
+    "from": "a8",
+    "to": "B-8"
+   },
+   {
+    "color": "red",
+    "from": "a10",
+    "to": "B+10"
+   },
+   {
+    "color": "black",
+    "from": "a13",
+    "to": "B-13"
+   },
+   {
+    "color": "black",
+    "from": "a16",
+    "to": "B-16"
+   },
+   {
+    "color": "black",
+    "from": "a19",
+    "to": "B-19"
+   },
+   {
+    "color": "black",
+    "from": "a25",
+    "to": "B-25"
+   },
+   {
+    "color": "red",
+    "from": "a27",
+    "to": "B+27"
+   },
+   {
+    "color": "black",
+    "from": "a29",
+    "to": "B-29"
+   },
+   {
+    "color": "black",
+    "from": "GND",
+    "to": "B-1"
+   },
+   {
+    "color": "red",
+    "from": "5V",
+    "to": "B+2"
+   }
+  ]
+ }
+}

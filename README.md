@@ -2,6 +2,8 @@
 
 **English** · [Português](README.pt-BR.md)
 
+<img alt="An Arduino Uno wired to a breadboard with three buttons and a buzzer, a display that draws a melody, a keypad and a strip of lights, on the bench of Protobench" src="docs/cover.png">
+
 **An Arduino Uno that composes music with a transformer, note by note, and plays it while it thinks.**
 
 [**▶ Run it in your browser**](https://paginas.leandroferreira.me/protobench/?open=3dneweraai/maestro-2kb), with no hardware, no account and nothing to install.
@@ -89,23 +91,78 @@ make prove
 
 In simavr, <!--n:notes_proved-->627<!--/n--> notes in <!--n:runs_proved-->10<!--/n--> runs are all equal: the knob from one end to the other, buttons pressed while it plays, phrases on the keypad, and the assembly against plain C.
 
+A third machine agrees. [Protobench](https://github.com/3dneweraai/protobench) has an engine of its own for this chip, and the whole bench runs on it: <!--n:bench_notes-->135<!--/n--> notes in <!--n:bench_runs-->5<!--/n--> runs, all equal too. Its stack goes <!--n:bench_stack-->203<!--/n--> bytes deep at most, and its checker finds <!--n:bench_problems-->0<!--/n--> problems in the circuit. [CI](.github/workflows/ci.yml) builds it from source and does this again at each change. It also trains the model from nothing, and proves the chip with the new weights.
+
 `make taste` proves the two buttons. Three listeners that are programs, each with a taste of its own, teach eight chips each, and the music has to move their way.
 
 **What is not proved yet:** nobody has run it on a real Uno. If you do, [tell us](https://github.com/3dneweraai/maestro-2kb/issues) what you heard.
 
 ## Build it for real
 
-An Arduino Uno, a passive buzzer, an SSD1306 display of 128×64 with I²C, a strip of eight WS2812 lights, a 4×4 keypad, a 10 kΩ potentiometer, three buttons, and two resistors, of 100 Ω and 470 Ω.
+What to buy, as Protobench lists it from the bench:
 
-| Pin | Goes to |
-| --- | --- |
-| D9 | the buzzer, through 100 Ω |
-| D6 | the data of the strip, through 470 Ω |
-| A4, A5 | SDA and SCL of the display |
-| A0 | the middle leg of the potentiometer |
-| A1, A2, D12 | the buttons *more*, *less* and *next*, to ground |
-| D2, D3, D4, D5 | the rows of the keypad, from the top |
-| D7, D8, D10, D11 | its columns, from the left |
+<!--t:buy-->
+
+| How many | What |
+| ---: | --- |
+| 1 | Arduino Uno R3, with its USB cable |
+| 1 | Breadboard, 400 points |
+| 1 | Membrane keypad 4 × 4 |
+| 1 | OLED display 128 × 64, I²C (SSD1306) |
+| 1 | Potentiometer 10 kΩ |
+| 3 | Push button |
+| 1 | Resistor 100 Ω |
+| 1 | Passive buzzer |
+| 1 | Resistor 470 Ω |
+| 1 | Light stick, 8 × WS2812B |
+| 36 | Jumper wires, male to male |
+| 4 | Jumper wires, male to female |
+
+<!--/t-->
+
+<details>
+<summary><b>How to wire it, leg by leg</b></summary>
+
+<!--t:wire-->
+
+| Part | Leg | Hole | Goes to |
+| --- | --- | --- | --- |
+| Keypad KP1 | R1 | h1 | D2 |
+| Keypad KP1 | R2 | h2 | D3 |
+| Keypad KP1 | R3 | h3 | D4 |
+| Keypad KP1 | R4 | h4 | D5 |
+| Keypad KP1 | C1 | h5 | D7 |
+| Keypad KP1 | C2 | h6 | D8 |
+| Keypad KP1 | C3 | h7 | D10 |
+| Keypad KP1 | C4 | h8 | D11 |
+| Display OLED1 | GND | c2 | GND |
+| Display OLED1 | VCC | c3 | 5V |
+| Display OLED1 | SCL | c4 | A5 |
+| Display OLED1 | SDA | c5 | A4 |
+| Potentiometer R1 | 1 | c8 | GND |
+| Potentiometer R1 | OUT | c9 | A0 |
+| Potentiometer R1 | 2 | c10 | 5V |
+| Button S1 | 1 | f13 | A1 |
+| Button S1 | 2 | e13 | GND |
+| Button S2 | 1 | f16 | A2 |
+| Button S2 | 2 | e16 | GND |
+| Button S3 | 1 | f19 | D12 |
+| Button S3 | 2 | e19 | GND |
+| Resistor R2 | 1 | f22 | D9 |
+| Resistor R2 | 2 | e22 | B1.+ |
+| Buzzer B1 | + | c22 | R2.2 |
+| Buzzer B1 | - | c25 | GND |
+| Resistor R3 | 1 | f28 | D6 |
+| Resistor R3 | 2 | e28 | PX1.DIN |
+| Lights PX1 | VCC | c27 | 5V |
+| Lights PX1 | DIN | c28 | R3.2 |
+| Lights PX1 | GND | c29 | GND |
+
+<!--/t-->
+
+</details>
+
+<img alt="The schematic of the circuit" src="schematic.svg" width="620">
 
 `maestro.hex` is ready to be sent. To compile it in the Arduino IDE, put `maestro.c` in a folder called `maestro`, under the name `maestro.ino`.
 
