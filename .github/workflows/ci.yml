@@ -33,6 +33,7 @@ jobs:
           make numbers
           git diff --exit-code README.md README.pt-BR.md docs
       - run: make taste
+      - run: python3 test/languages.py
       - uses: actions/upload-artifact@v7
         with:
           name: heard-from-simavr

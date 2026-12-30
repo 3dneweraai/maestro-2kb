@@ -1,5 +1,7 @@
 # The model, and how it was trained
 
+**English** · [Português](README.pt-BR.md)
+
 Everything the chip knows comes out of this folder. There is no framework in
 it: the forward pass, the backward pass and the optimizer are numpy, in files
 short enough to be read.

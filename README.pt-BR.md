@@ -172,7 +172,7 @@ O `maestro.hex` está pronto para ser gravado. Para compilar na IDE do Arduino, 
 make train TUNES=minhas-musicas.txt
 ```
 
-Ele treina do zero em alguns minutos em um notebook, só com numpy, e escreve os pesos em `maestro.c`. Em [`model/`](model/README.md) (em inglês) está como escrever uma música e de onde vieram as que ele estudou.
+Ele treina do zero em alguns minutos em um notebook, só com numpy, e escreve os pesos em `maestro.c`. Em [`model/`](model/README.pt-BR.md) está como escrever uma música e de onde vieram as que ele estudou.
 
 ## Trabalhos anteriores
 
@@ -182,6 +182,6 @@ O Maestro não é o primeiro transformer nesse chip. O [arduino-nano-lm](https:/
 
 - O código: [MIT](LICENSE-MIT) ou [Apache-2.0](LICENSE-APACHE), como preferir.
 - O circuito: [CERN-OHL-P-2.0](LICENSE-CERN-OHL-P).
-- As melodias em `model/data`: CC BY 4.0. [De onde vieram](model/README.md#what-it-learned-from).
+- As melodias em `model/data`: CC BY 4.0. [De onde vieram](model/README.pt-BR.md#com-o-que-ele-aprendeu).
 
 A bancada foi feita com o [Protobench](https://github.com/3dneweraai/protobench), um simulador aberto de circuitos e firmware em 3D.
