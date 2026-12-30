@@ -1,0 +1,104 @@
+name: CI
+
+# Everything the README says is measured here. The weights are trained again
+# from nothing, the program is built, and three machines have to play the same
+# notes: the reference in Python, simavr, and the engine of Protobench.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # The Protobench this was proved with, built from its source.
+  PROTOBENCH: 2945f4d6aefda078ccf1d6004eb89c6ed2cbb620
+
+jobs:
+  chip:
+    name: Chip and reference play the same
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: make tools
+      # The program that is published is the one its source makes.
+      - run: |
+          touch maestro.c
+          make maestro.hex
+          git diff --exit-code maestro.hex
+      - run: make prove
+      - run: make taste
+      - uses: actions/upload-artifact@v7
+        with:
+          name: heard-from-simavr
+          path: build/heard
+
+  sketch:
+    name: It is an Arduino sketch too
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: arduino/setup-arduino-cli@v2
+      - run: |
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr@1.8.8
+          mkdir -p build/maestro
+          cp maestro.c build/maestro/maestro.ino
+          arduino-cli compile -b arduino:avr:uno --output-dir build/sketch build/maestro
+      # And as a sketch it plays the same too.
+      - run: |
+          make tools build/run_simavr
+          docker run --rm -v "$PWD:/work" maestro-tools \
+            build/run_simavr build/sketch/maestro.ino.elf 20 2500 200:99 5000:more > sketch.txt
+          docker run --rm -v "$PWD:/work" maestro-tools python3 test/proof.py sketch.txt
+
+  train:
+    name: Trained again from nothing
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: make tools
+      - run: make train
+      # The new weights are not the old ones to the last bit, for processors
+      # round in their own ways. They have to be as good, and the chip has to
+      # play them as exactly.
+      - run: |
+          docker run --rm -v "$PWD:/work" maestro-tools python3 model/score.py --at-most 3.55
+          make prove
+
+  protobench:
+    name: Protobench plays the same
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - id: built
+        uses: actions/cache@v6
+        with:
+          path: ~/protobench
+          key: protobench-${{ env.PROTOBENCH }}-${{ runner.os }}
+      - run: |
+          for try in 1 2 3; do
+            sudo apt-get update && sudo apt-get install -y --no-install-recommends \
+              libasound2-dev mesa-vulkan-drivers python3-numpy && break
+            [ "$try" = 3 ] && exit 1
+            sleep 15
+          done
+      - if: steps.built.outputs.cache-hit != 'true'
+        run: |
+          git clone --filter=blob:none https://github.com/3dneweraai/protobench source
+          git -C source checkout "$PROTOBENCH"
+          cargo build --release --locked -p protobench --manifest-path source/Cargo.toml
+          mkdir -p ~/protobench
+          cp source/target/release/protobench ~/protobench/
+      - run: ~/protobench/protobench --version
+      - run: python3 tools/protobench.py ~/protobench/protobench
+      - run: |
+          ~/protobench/protobench shot build/protobench/preview.png project.json --at 9000 --size 960x600 --day
+          ~/protobench/protobench shot build/protobench/night.png project.json --at 9000 --size 1600x1000
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: heard-from-protobench
+          path: build/protobench
