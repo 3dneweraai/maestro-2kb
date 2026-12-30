@@ -32,7 +32,7 @@ def judge(file, tunes, blind=False):
 def score():
     learn, kept, last = map(train.ended, T.split(T.load()))
     tried = [(markov.bits(learn, kept, way, order)[0], way, order)
-             for way in markov.WAYS for order in range(1, 4)]
+             for way in markov.WAYS for order in range(1, 5)]
     _, way, order = min(tried)
     return {
         "bits": judge(HERE / "weights.npz", last),

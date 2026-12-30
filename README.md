@@ -43,7 +43,7 @@ Nobody typed these. `make numbers` measures them in [simavr](https://github.com/
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/memory-dark.svg">
-  <img alt="A map of the 2,048 bytes of the chip, a square for each: half of them are the memory of the attention, and a quarter is never used." src="docs/memory-light.svg">
+  <img alt="A map of the 2,048 bytes of the chip, a square for each: half of them are the memory of the attention, and almost a quarter is never used." src="docs/memory-light.svg">
 </picture>
 
 **It was trained in the arithmetic it runs in.** No float ever reaches the chip, and nothing is converted at the end: training runs the chip's own whole numbers, with their rounding and their limits.
