@@ -1,17 +1,128 @@
 # Maestro 2KB
 
-A transformer that composes music, note by note, inside an Arduino Uno, and plays it while it thinks.
+**An Arduino Uno that composes music with a transformer, note by note, and plays it while it thinks.**
 
-[Run it in your browser](https://paginas.leandroferreira.me/protobench/?open=3dneweraai/maestro-2kb), with no hardware and nothing to install.
+[**▶ Run it in your browser**](https://paginas.leandroferreira.me/protobench/?open=3dneweraai/maestro-2kb), with no hardware, no account and nothing to install.
 
-It is the thing itself, and small: embeddings, two layers of self-attention with a cache of keys and values, neurons, a softmax and a die, in whole numbers of 8 bits, in a chip with 2048 bytes of memory. It was trained from nothing on the melodies of Bach chorales and old hymn tunes. Every note the chip plays is compared with a reference on a computer, and they are the same.
+[![CI](https://github.com/3dneweraai/maestro-2kb/actions/workflows/ci.yml/badge.svg)](https://github.com/3dneweraai/maestro-2kb/actions/workflows/ci.yml)
+[![Code: MIT or Apache-2.0](https://img.shields.io/badge/code-MIT%20or%20Apache--2.0-blue)](#licenses)
+[![Hardware: CERN-OHL-P-2.0](https://img.shields.io/badge/hardware-CERN--OHL--P--2.0-blue)](LICENSE-CERN-OHL-P)
 
-- [`maestro.c`](maestro.c) is all of the program. Start at `think`.
-- [`model/`](model/README.md) is how it was trained, on what, and how to train it on tunes of your own.
-- `make tools && make prove` runs it in simavr and compares every note.
+The chip has 2,048 bytes of memory and multiplies one byte by another. In it runs what is behind the large language models, small: embeddings, two layers of self-attention with a cache of keys and values, neurons, a softmax and a roll of the die. It learned from the melodies of Bach chorales and old hymn tunes, and no tune is stored in it.
 
-It has not been tried on a real Uno yet, only in two simulators.
+- **Watch what it looks at.** The display draws the melody and, under each note, how much attention it got. A strip of eight lights shows the same for the last notes.
+- **Play with it.** Play a phrase on the keypad, and it goes on from there.
+- **Turn the knob**, from strict to wild.
+- **Teach it.** Two buttons, *more like this* and *less like this*, each do one real step of gradient on the chip. It is kept with the power off.
+- **Type a number** on the serial port to hear the tune of that number. With the knob at the same place, and nothing taught, it is the same tune on every machine.
+
+## In numbers
+
+| | |
+| --- | --- |
+| Weights, of 8 bits, in flash | <!--n:weights-->14,147<!--/n--> |
+| The whole program, with them | <!--n:flash-->21,464<!--/n--> bytes, <!--n:flash_percent-->66<!--/n-->% of the flash |
+| Memory: variables | <!--n:variables-->1,361<!--/n--> bytes |
+| Memory: the stack, at its deepest | <!--n:stack-->203<!--/n--> bytes |
+| Memory never used | <!--n:free-->484<!--/n--> bytes |
+| Thinking of a note | <!--n:ms-->20.6<!--/n--> ms on average, <!--n:ms_most-->23.9<!--/n--> ms at most, at 16 MHz |
+| What it remembers | 32 notes |
+
+Nobody typed these. `make numbers` measures them in [simavr](https://github.com/buserror/simavr), an ATmega328P instruction by instruction, and writes them here.
+
+## How a transformer fits in 2 KB
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/model-dark.svg">
+  <img alt="A note is its pitch, its length and its place in the bar, added up. It goes through attention and neurons two times. What comes out chooses the next pitch, and then its length." src="docs/model-light.svg">
+</picture>
+
+**A note is one step, and not two.** Its pitch, its length and its place in the bar go in together, as one row of 32 numbers. So 32 notes of memory are 32 rows, and the model thinks once for each note you hear.
+
+**The weights stay in flash.** Only what changes is in memory, and most of that is what the attention remembers: for each of the 32 notes, in each layer, a label to be found by and what it has to tell.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/memory-dark.svg">
+  <img alt="A map of the 2,048 bytes of the chip, a square for each: half of them are the memory of the attention, and a quarter is never used." src="docs/memory-light.svg">
+</picture>
+
+**It was trained in the arithmetic it runs in.** No float ever reaches the chip, and nothing is converted at the end: training runs the chip's own whole numbers, with their rounding and their limits.
+
+**The softmax is in base two.** A score 16 lower weighs half, so `exp` is a table of 16 numbers and a shift.
+
+This is the attention at work. To choose the note in orange, each head looked back at the phrase, and not at the same notes:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/attention-dark.svg">
+  <img alt="A phrase it composed, as a piano roll, and under each note how much each of two heads looked at it." src="docs/attention-light.svg">
+</picture>
+
+All of it is in [`maestro.c`](maestro.c), in plain C with one loop in assembly. Start at `think`; `attend` is the attention, in about 30 lines.
+
+## Is the attention worth it?
+
+How sure each one is of the next note, in <!--n:tunes_last-->43<!--/n--> tunes that nothing was learned from or chosen by. In bits a note, pitch and length together. Less is better.
+
+| | Bits a note |
+| --- | --- |
+| **Maestro, as it is on the chip** | **<!--n:bits-->3.47<!--/n-->** |
+| The same model, trained with an attention that sees only the last note | <!--n:bits_without-->3.69<!--/n--> |
+| The best Markov chain of the 12 tried, with no limit of memory | <!--n:bits_markov-->3.96<!--/n--> |
+| Maestro with its attention shut after training | <!--n:bits_shut-->4.66<!--/n--> |
+
+**Does it copy?** The longest stretch a tune of its own shares with any it learned from is <!--n:copied_median-->6<!--/n--> notes in the middle case, and <!--n:copied_most-->9<!--/n--> at most in 100 tunes. For real tunes it never saw, it is <!--n:copied_real_median-->6<!--/n-->, and <!--n:copied_real_most-->8<!--/n--> at most.
+
+**Is it good music?** It keeps time, stays in its key, and mostly sounds like a plain hymn. It has no plan for a whole tune, and now and then it rambles.
+
+## The proof
+
+A program that is almost right still plays notes. So there is a [reference](model/maestro.py), written from the description and not from the C, and each note of the chip is compared with it: the pitch, the length, and how likely each was.
+
+```sh
+git clone https://github.com/3dneweraai/maestro-2kb
+cd maestro-2kb
+make tools    # a container with the compiler, simavr and numpy, once
+make prove
+```
+
+In simavr, <!--n:notes_proved-->615<!--/n--> notes in <!--n:runs_proved-->10<!--/n--> runs are all equal: the knob from one end to the other, buttons pressed while it plays, phrases on the keypad, and the assembly against plain C.
+
+`make taste` proves the two buttons. Three listeners that are programs, each with a taste of its own, teach eight chips each, and the music has to move their way.
+
+**What is not proved yet:** nobody has run it on a real Uno. If you do, [tell us](https://github.com/3dneweraai/maestro-2kb/issues) what you heard.
+
+## Build it for real
+
+An Arduino Uno, a passive buzzer, an SSD1306 display of 128×64 with I²C, a strip of eight WS2812 lights, a 4×4 keypad, a 10 kΩ potentiometer, three buttons, and two resistors, of 100 Ω and 470 Ω.
+
+| Pin | Goes to |
+| --- | --- |
+| D9 | the buzzer, through 100 Ω |
+| D6 | the data of the strip, through 470 Ω |
+| A4, A5 | SDA and SCL of the display |
+| A0 | the middle leg of the potentiometer |
+| A1, A2, D12 | the buttons *more*, *less* and *next*, to ground |
+| D2, D3, D4, D5 | the rows of the keypad, from the top |
+| D7, D8, D10, D11 | its columns, from the left |
+
+`maestro.hex` is ready to be sent. To compile it in the Arduino IDE, put `maestro.c` in a folder called `maestro`, under the name `maestro.ino`.
+
+## Teach it your music
+
+```sh
+make train TUNES=my-tunes.txt
+```
+
+It trains from nothing in some minutes on a laptop, with numpy alone, and writes the weights in `maestro.c`. [`model/`](model/README.md) tells how a tune is written, and where the ones it learned from came from.
+
+## Earlier work
+
+Maestro is not the first transformer on this chip. [arduino-nano-lm](https://github.com/nejdetkadir/arduino-nano-lm) invents Turkish place names on an Arduino Nano, matched bit for bit with its reference on the real board. [UnoLM](https://github.com/simply-ac3/UnoLM) puts an assistant with weights of 3 bits on an Uno. Both came before, both are open, and both are worth reading.
 
 ## Licenses
 
-The code is under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), as you like. The circuit is under [CERN-OHL-P-2.0](LICENSE-CERN-OHL-P). The melodies in `model/data` are under CC BY 4.0: [where they come from](model/README.md#what-it-learned-from).
+- The code: [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), as you like.
+- The circuit: [CERN-OHL-P-2.0](LICENSE-CERN-OHL-P).
+- The melodies in `model/data`: CC BY 4.0. [Where they come from](model/README.md#what-it-learned-from).
+
+The bench was made with [Protobench](https://github.com/3dneweraai/protobench), an open simulator of circuits and firmware in 3D.

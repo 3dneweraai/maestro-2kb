@@ -33,9 +33,14 @@ CASES = [
 ]
 
 
+def heard(name):
+    """The file with what a case said."""
+    return HEARD / f"{name.replace(',', '').replace(' ', '-')}.txt"
+
+
 def run(case):
     name, program, seconds, knob, does = case
-    file = HEARD / f"{name.replace(',', '').replace(' ', '-')}.txt"
+    file = heard(name)
     with open(file, "w") as out:
         subprocess.run([ROOT / "build" / "run_simavr", ROOT / "build" / f"{program}.elf",
                         str(seconds), str(knob), *does.split()], stdout=out, check=True)

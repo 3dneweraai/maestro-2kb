@@ -28,7 +28,10 @@ jobs:
           touch maestro.c
           make maestro.hex
           git diff --exit-code maestro.hex
-      - run: make prove
+      # Proves it, measures it, and the README has to say just that.
+      - run: |
+          make numbers
+          git diff --exit-code README.md docs
       - run: make taste
       - uses: actions/upload-artifact@v7
         with:

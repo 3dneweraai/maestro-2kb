@@ -7,16 +7,16 @@
   "firmware": "maestro.hex",
   "source": "maestro.c",
   "parts": [
-    {"id": "KP1", "kind": "keypad", "name": "Play a phrase", "legs": ["h1", "h2", "h3", "h4", "h5", "h6", "h7", "h8"]},
-    {"id": "OLED1", "kind": "oled", "name": "What it plays and looks at", "legs": ["c2", "c3", "c4", "c5"]},
-    {"id": "R1", "kind": "potentiometer", "ohms": 10000, "turn": 0.45, "name": "Strict to wild", "legs": ["c8", "c9", "c10"]},
-    {"id": "S1", "kind": "button", "name": "More like this", "legs": ["f13", "e13"]},
-    {"id": "S2", "kind": "button", "name": "Less like this", "legs": ["f16", "e16"]},
-    {"id": "S3", "kind": "button", "name": "Another tune", "legs": ["f19", "e19"]},
+    {"id": "KP1", "kind": "keypad", "name": "Play here", "legs": ["h1", "h2", "h3", "h4", "h5", "h6", "h7", "h8"]},
+    {"id": "OLED1", "kind": "oled", "name": "Display", "legs": ["c2", "c3", "c4", "c5"]},
+    {"id": "R1", "kind": "potentiometer", "ohms": 10000, "turn": 0.45, "name": "Heat", "legs": ["c8", "c9", "c10"]},
+    {"id": "S1", "kind": "button", "name": "More", "legs": ["f13", "e13"]},
+    {"id": "S2", "kind": "button", "name": "Less", "legs": ["f16", "e16"]},
+    {"id": "S3", "kind": "button", "name": "Next", "legs": ["f19", "e19"]},
     {"id": "R2", "kind": "resistor", "ohms": 100, "legs": ["f22", "e22"]},
     {"id": "B1", "kind": "passive_buzzer", "legs": ["c22", "c25"]},
     {"id": "R3", "kind": "resistor", "ohms": 470, "legs": ["f28", "e28"]},
-    {"id": "PX1", "kind": "ws2812", "name": "The attention", "legs": ["c27", "c28", "c29"]}
+    {"id": "PX1", "kind": "ws2812", "name": "Attention", "legs": ["c27", "c28", "c29"]}
   ],
   "wires": [
     {"from": "D2", "to": "j1", "color": "#6b3f22"},

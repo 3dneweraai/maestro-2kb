@@ -42,7 +42,7 @@ taste:
 	$(IN) python3 test/taste.py
 
 numbers: prove
-	$(IN) python3 tools/numbers.py
+	$(IN) python3 tools/measure.py
 
 train:
 	$(IN) python3 model/train.py --tunes $(TUNES) --steps $(STEPS) --seed 2
