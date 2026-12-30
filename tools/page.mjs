@@ -5,13 +5,17 @@
 //                       [--local] [--page URL] [--do "wait 2; click 213 33; key h; shot name; frames 40 100 name"]
 //
 // With --local the files of the project come from this folder and not from
-// GitHub, so a change can be seen before it is pushed. Every note the page
+// GitHub, so a change can be seen before it is pushed. With --serve FOLDER the
+// page is not the published one but a build of it in that folder, served to
+// this machine alone, and opened with an account made up for it, as the tests
+// of Protobench do: the panels are there, and GitHub is never spoken to. Every note the page
 // asks the sound of the browser for is written down, with when.
 
 import { spawn } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { createServer } from "node:http";
+import { extname, join, normalize } from "node:path";
 import { parseArgs } from "node:util";
 
 const { values: o } = parseArgs({ options: {
@@ -21,6 +25,9 @@ const { values: o } = parseArgs({ options: {
   scale: { type: "string", default: "1" },
   local: { type: "boolean", default: false },
   page: { type: "string", default: "https://paginas.leandroferreira.me/protobench/" },
+  serve: { type: "string" },
+  dark: { type: "boolean", default: false },
+  language: { type: "string", default: "en" },
   open: { type: "string", default: "3dneweraai/maestro-2kb" },
   do: { type: "string", default: "" },
 } });
@@ -28,12 +35,30 @@ const root = new URL("../", import.meta.url).pathname;
 const [width, height] = o.size.split("x").map(Number);
 await mkdir(o.out, { recursive: true });
 
+const types = { ".html": "text/html", ".js": "text/javascript", ".wasm": "application/wasm",
+  ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png" };
+const server = o.serve && createServer(async (request, response) => {
+  const path = normalize(new URL(request.url, "http://x").pathname);
+  try {
+    const body = await readFile(join(o.serve, path.endsWith("/") ? `${path}index.html` : path));
+    response.writeHead(200, { "content-type": types[extname(path)] ?? "text/html" }).end(body);
+  } catch {
+    response.writeHead(404).end();
+  }
+});
+if (server) {
+  o.local = true;
+  await new Promise((ready) => server.listen(0, "127.0.0.1", ready));
+  o.page = `http://127.0.0.1:${server.address().port}/`;
+}
+
 const profile = await mkdtemp(join(tmpdir(), "maestro-page-"));
 const chrome = spawn(process.env.CHROME ?? "google-chrome", [
   "--headless=new", "--no-sandbox", ...(process.env.GPU
     ? ["--use-angle=gl-egl", "--enable-gpu", "--ignore-gpu-blocklist"]
     : ["--enable-unsafe-swiftshader", "--use-angle=swiftshader"]),
   "--autoplay-policy=no-user-gesture-required", "--mute-audio", `--window-size=${width},${height}`,
+  ...(server ? ["--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1"] : []),
   "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank",
 ]);
 const address = await new Promise((found, failed) => {
@@ -118,6 +143,14 @@ try {
       return loud.call(this, value, ...rest);
     };
   ` });
+  await call("Emulation.setEmulatedMedia",
+    { features: [{ name: "prefers-color-scheme", value: o.dark ? "dark" : "light" }] });
+  if (server) {
+    const kept = { "protobench.account": JSON.stringify({ login: "ada", token: "made-up-for-this" }),
+      "protobench.language": o.language };
+    await call("Page.addScriptToEvaluateOnNewDocument", { source:
+      `for (const [key, value] of Object.entries(${JSON.stringify(kept)})) localStorage.setItem(key, value);` });
+  }
   await call("Page.navigate", { url: `${o.page}?open=${o.open}` });
   for (let tries = 0; !(await evaluate("!!document.querySelector('canvas') && !document.getElementById('note')")); tries++) {
     if (tries > 120) throw new Error("the bench did not start");
@@ -151,7 +184,11 @@ try {
       }
       await mouse("mouseReleased", Number(toX), Number(toY), held);
     },
-    wheel: async (x, y, by) => mouse("mouseWheel", Number(x), Number(y), { deltaX: 0, deltaY: Number(by) }),
+    async wheel(x, y, by) {
+      await steps.move(x, y);
+      await pause(200);
+      await mouse("mouseWheel", Number(x), Number(y), { deltaX: 0, deltaY: Number(by) });
+    },
     async key(key, modifiers = 0) {
       const code = key.length === 1 ? key.toUpperCase().charCodeAt(0) : { Escape: 27, Enter: 13 }[key];
       const what = { key, windowsVirtualKeyCode: code, modifiers: Number(modifiers) };
@@ -184,6 +221,7 @@ try {
   failed = 1;
 } finally {
   socket.close();
+  server?.close();
   const gone = new Promise((done) => chrome.on("exit", done));
   chrome.kill();
   await gone;

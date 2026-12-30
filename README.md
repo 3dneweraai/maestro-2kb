@@ -174,6 +174,29 @@ make train TUNES=my-tunes.txt
 
 It trains from nothing in some minutes on a laptop, with numpy alone, and writes the weights in `maestro.c`. [`model/`](model/README.md) tells how a tune is written, and where the ones it learned from came from.
 
+## Made with Protobench
+
+[Protobench](https://github.com/3dneweraai/protobench) is a free and open simulator of circuits and firmware, in 3D. This is the bench of Maestro open in it:
+
+| The note, on the pin of the buzzer | What the chip says of each note |
+| --- | --- |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/scope-dark.webp"><img alt="The oscilloscope of Protobench on pin D9: a square wave, with its frequency read under it" src="docs/scope-light.webp"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/plotter-dark.webp"><img alt="The serial monitor of Protobench drawing five curves: pitch, length, chance, sure and heat" src="docs/plotter-light.webp"></picture> |
+
+- **It looks at the circuit while you build**, and says what would burn, what is loose and what to do about it. Here it finds nothing wrong.
+- **It stops the chip** at any instruction, and shows the registers, the memory and how deep the stack went.
+- **It writes the paperwork.** The shopping list, the wiring and the schematic above came out of it.
+- **An AI assistant can use it too**, over [MCP](https://github.com/3dneweraai/protobench/blob/main/docs/mcp.md): build a circuit, run it, read every pin. The proof in CI goes in by that same door.
+- **A project is a few files in a repository of yours**, like this one. Nothing is kept anywhere else.
+
+It is early: there is no version to download yet, so it runs in the browser or built from source.
+
+## Change it, and help
+
+[Open the bench](https://paginas.leandroferreira.me/protobench/?open=3dneweraai/maestro-2kb) and connect a GitHub account. What you change becomes a project of yours, in your own repository, and this one stays as it is.
+
+- **Maestro:** play it on a real Uno, teach it other music, or make a note cost less memory. [Issues](https://github.com/3dneweraai/maestro-2kb/issues) and pull requests are welcome; `make prove` says if the notes are still right.
+- **Protobench:** a new part or tool is mostly files of its own. [Here is how to add one](https://github.com/3dneweraai/protobench/blob/main/docs/adding-a-feature.md).
+
 ## Earlier work
 
 Maestro is not the first transformer on this chip. [arduino-nano-lm](https://github.com/nejdetkadir/arduino-nano-lm) invents Turkish place names on an Arduino Nano, matched bit for bit with its reference on the real board. [UnoLM](https://github.com/simply-ac3/UnoLM) puts an assistant with weights of 3 bits on an Uno. Both came before, both are open, and both are worth reading.
@@ -183,5 +206,3 @@ Maestro is not the first transformer on this chip. [arduino-nano-lm](https://git
 - The code: [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), as you like.
 - The circuit: [CERN-OHL-P-2.0](LICENSE-CERN-OHL-P).
 - The melodies in `model/data`: CC BY 4.0. [Where they come from](model/README.md#what-it-learned-from).
-
-The bench was made with [Protobench](https://github.com/3dneweraai/protobench), an open simulator of circuits and firmware in 3D.
