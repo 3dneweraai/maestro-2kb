@@ -6,7 +6,7 @@
 
 **Um Arduino Uno que compõe música com um transformer, nota por nota, e toca enquanto pensa.**
 
-[**▶ Rode no navegador**](https://protobench.3dneweraai.com/?open=3dneweraai/maestro-2kb), sem placa, sem conta e sem instalar nada.
+[**▶ Rode no navegador**](https://protobench.3dneweraai.com/?open=3dneweraai/maestro-2kb), sem placa, sem conta e sem instalar nada. Clique em qualquer lugar da página para ouvir: até lá, o navegador a deixa em silêncio.
 
 [![CI](https://github.com/3dneweraai/maestro-2kb/actions/workflows/ci.yml/badge.svg)](https://github.com/3dneweraai/maestro-2kb/actions/workflows/ci.yml)
 [![Código: MIT ou Apache-2.0](https://img.shields.io/badge/c%C3%B3digo-MIT%20ou%20Apache--2.0-blue)](#licenças)
