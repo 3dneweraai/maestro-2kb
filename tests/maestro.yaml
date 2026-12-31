@@ -50,15 +50,14 @@ steps:
   - press: KP1
     key: 5
     for: 400 ms
-  - expect: { serial: { prints: "you=69/<number>" } }
-    within: 1 s
   - press: KP1
     key: 6
     for: 400 ms
-  - expect: { serial: { prints: "you=71/<number>" } }
-    within: 1 s
+  # It writes down the phrase once it is over.
+  - expect: { serial: { prints: ["you=69/<number>", "you=71/<number>"] } }
+    within: 5 s
   - expect: { serial: { prints: "pitch:*" } }
-    within: 8 s
+    within: 5 s
 ---
 name: The buttons teach it, and ask for another tune
 steps:
