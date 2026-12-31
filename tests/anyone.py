@@ -10,31 +10,22 @@ open.
 
 import pathlib
 import re
-import time
-import urllib.error
-import urllib.request
+import subprocess
 
 ROOT = pathlib.Path(__file__).parent.parent
 
 
-class Stay(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, request, file, code, message, headers, to):
-        return None
-
-
 def ask(address, begins):
-    for wait in (5, 20, 0):
-        try:
-            with urllib.request.build_opener(Stay).open(address, timeout=60) as answer:
-                body = answer.read()
-            if not body.lstrip().lower().startswith(begins):
-                raise SystemExit(f"{address} is not what it should be: {body[:80]}")
-            print(f"{len(body):>9} bytes  {address}")
-            return
-        except (urllib.error.URLError, TimeoutError) as error:
-            if not wait:
-                raise SystemExit(f"a stranger does not get {address}: {error}") from error
-            time.sleep(wait)
+    # curl, and not urllib: the site turns away what says it is Python.
+    answer = subprocess.run(
+        ["curl", "-sS", "--retry", "2", "--retry-all-errors", "--fail", "--max-time", "120",
+         "-w", "%{stderr}%{http_code}", address], capture_output=True)
+    said = answer.stderr.decode().strip()
+    if answer.returncode or not said.endswith("200"):
+        raise SystemExit(f"a stranger does not get {address}: {said}")
+    if not answer.stdout.lstrip().lower().startswith(begins):
+        raise SystemExit(f"{address} is not what it should be: {answer.stdout[:80]}")
+    print(f"{len(answer.stdout):>9} bytes  {address}")
 
 
 def main():
