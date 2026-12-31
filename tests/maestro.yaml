@@ -1,0 +1,77 @@
+# What a person hears and does on this bench, tried by Protobench:
+#
+#     protobench test .
+#
+# The notes are the ones the reference in Python plays, tests/proof.py has the
+# rest of them. The number of the tune and the place of the knob decide it all.
+name: It composes the tune it opens with, note by note
+steps:
+  - expect:
+      serial: { prints: "tune 1531" }
+      problems: none
+    within: 1 s
+  - expect: { serial: { prints: "pitch:64,length:2,chance:10,sure:8,heat:15" } }
+    within: 3 s
+  # An E, on the pin of the buzzer.
+  - expect: { B1: { sounds: 330 Hz ± 2% } }
+    within: 1 s
+  - expect: { serial: { prints: "pitch:60,length:2,chance:6,sure:99,heat:15" } }
+    within: 3 s
+  - expect: { serial: { prints: "pitch:64,length:4,chance:39,sure:49,heat:15" } }
+    within: 3 s
+  - expect: { serial: { prints: "pitch:62,length:4,chance:17,sure:82,heat:15" } }
+    within: 3 s
+  - expect: { serial: { prints: "pitch:64,length:8,chance:59,sure:2,heat:15" } }
+    within: 3 s
+  # The melody is on the display, and a light tells which note it listens to.
+  - expect:
+      OLED1: { dots: above 60 }
+      PX1: lit
+    within: 3 s
+---
+name: A number typed is a tune, and the knob makes it wild
+steps:
+  - set: R1
+    turn: 100%
+  - type: "12345"
+  - expect: { serial: { prints: "tune 12345" } }
+    within: 3 s
+  - expect: { serial: { prints: "pitch:64,length:4,chance:10,sure:58,heat:29" } }
+    within: 3 s
+  - expect: { serial: { prints: "pitch:65,length:4,chance:13,sure:53,heat:29" } }
+    within: 3 s
+  - expect: { serial: { prints: "pitch:64,length:4,chance:29,sure:83,heat:29" } }
+    within: 3 s
+---
+name: It listens to a phrase on the keypad, and answers it
+steps:
+  - expect: { serial: { prints: "pitch:*" } }
+    within: 3 s
+  - press: KP1
+    key: 5
+    for: 400 ms
+  - press: KP1
+    key: 6
+    for: 400 ms
+  # It writes down the phrase once it is over.
+  - expect: { serial: { prints: ["you=69/<number>", "you=71/<number>"] } }
+    within: 5 s
+  - expect: { serial: { prints: "pitch:*" } }
+    within: 5 s
+---
+name: The buttons teach it, and ask for another tune
+steps:
+  - expect: { serial: { prints: ["pitch:*", "pitch:*"] } }
+    within: 4 s
+  - press: More
+    for: 100 ms
+  - expect: { serial: { prints: more } }
+    within: 1 s
+  - press: Less
+    for: 100 ms
+  - expect: { serial: { prints: less } }
+    within: 1 s
+  - press: Next
+    for: 100 ms
+  - expect: { serial: { prints: "tune <number>" } }
+    within: 3 s

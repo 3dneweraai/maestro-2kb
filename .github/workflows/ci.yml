@@ -12,10 +12,6 @@ on:
 permissions:
   contents: read
 
-env:
-  # The Protobench this was proved with, built from its source.
-  PROTOBENCH: 066c00b3e4d8566485db15f1bca2b15694a1d62e
-
 jobs:
   chip:
     name: Chip and reference play the same
@@ -33,7 +29,7 @@ jobs:
           make numbers
           git diff --exit-code README.md README.pt-BR.md docs
       - run: make taste
-      - run: python3 test/languages.py
+      - run: python3 tests/languages.py
       - uses: actions/upload-artifact@v7
         with:
           name: heard-from-simavr
@@ -56,7 +52,7 @@ jobs:
           make tools build/run_simavr
           docker run --rm -v "$PWD:/work" maestro-tools \
             build/run_simavr build/sketch/maestro.ino.elf 20 2500 200:99 5000:more > sketch.txt
-          docker run --rm -v "$PWD:/work" maestro-tools python3 test/proof.py sketch.txt
+          docker run --rm -v "$PWD:/work" maestro-tools python3 tests/proof.py sketch.txt
 
   train:
     name: Trained again from nothing
@@ -77,41 +73,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: python3 test/anyone.py
+      - run: python3 tests/anyone.py
 
   protobench:
     name: Protobench plays the same
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - id: built
-        uses: actions/cache@v6
-        with:
-          path: ~/protobench
-          key: protobench-${{ env.PROTOBENCH }}-${{ runner.os }}
+      # What a person hears and does, in tests/maestro.yaml. The first time it
+      # builds Protobench, from the source of this commit of it, and keeps it.
+      - id: protobench
+        uses: 3dneweraai/protobench@9de07f5dd8a132c180397cb44baab3195a95b088
+        with: { project: . }
       - run: |
-          for try in 1 2 3; do
-            sudo apt-get update && sudo apt-get install -y --no-install-recommends \
-              libasound2-dev mesa-vulkan-drivers python3-numpy && break
-            [ "$try" = 3 ] && exit 1
-            sleep 15
-          done
-      - if: steps.built.outputs.cache-hit != 'true'
-        run: |
-          git clone --filter=blob:none https://github.com/3dneweraai/protobench source
-          git -C source checkout "$PROTOBENCH"
-          cargo build --release --locked -p protobench --manifest-path source/Cargo.toml
-          mkdir -p ~/protobench
-          cp source/target/release/protobench ~/protobench/
-      - run: ~/protobench/protobench --version
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends mesa-vulkan-drivers python3-numpy
       # What to buy, how to wire it, the schematic and the numbers of the README
       # are the ones it tells.
-      - run: |
-          python3 tools/protobench.py ~/protobench/protobench
+      - env: { PROTOBENCH: "${{ steps.protobench.outputs.command }}" }
+        run: |
+          python3 tools/protobench.py "$PROTOBENCH"
           git diff --exit-code schematic.svg docs/bench.json
-      - run: |
-          ~/protobench/protobench shot build/protobench/preview.png project.json --at 9000 --size 2400x1500 --day
-          ~/protobench/protobench shot build/protobench/night.png project.json --at 9000 --size 2400x1500
+      - env: { PROTOBENCH: "${{ steps.protobench.outputs.command }}" }
+        run: |
+          "$PROTOBENCH" shot build/protobench/preview.png project.json --at 9000 --size 2400x1500 --day
+          "$PROTOBENCH" shot build/protobench/night.png project.json --at 9000 --size 2400x1500
       - if: always()
         uses: actions/upload-artifact@v7
         with:
@@ -122,5 +108,5 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: protobench
-          path: ~/protobench/protobench
+          path: ${{ steps.protobench.outputs.command }}
           retention-days: 3

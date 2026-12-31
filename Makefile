@@ -32,14 +32,14 @@ build/plain.elf: maestro.c | build
 maestro.hex: build/maestro.elf
 	$(IN) avr-objcopy -O ihex -R .eeprom $< $@
 
-build/run_simavr: test/run_simavr.c | build
+build/run_simavr: tests/run_simavr.c | build
 	$(IN) gcc -O2 -Wall -o $@ $< -lsimavr -lelf
 
 prove: maestro.hex build/plain.elf build/run_simavr
-	$(IN) python3 test/prove.py
+	$(IN) python3 tests/prove.py
 
 taste:
-	$(IN) python3 test/taste.py
+	$(IN) python3 tests/taste.py
 
 numbers: prove
 	$(IN) python3 tools/measure.py

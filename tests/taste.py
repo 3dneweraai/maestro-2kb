@@ -1,6 +1,6 @@
 """Whether the two buttons change what it composes, and which way.
 
-    python3 test/taste.py
+    python3 tests/taste.py
 
 Three listeners who are programs, each with a taste of its own, hear it play
 and press "more" when the last eight notes were to their taste and "less" when
