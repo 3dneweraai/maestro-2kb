@@ -193,6 +193,7 @@ E este é o chip parado no meio da atenção, prestes a anotar quanto uma nota a
 - **Ele olha o circuito enquanto você monta** e diz o que queimaria, o que está solto e o que fazer. Aqui ele não encontra nada errado.
 - **Ele para o chip** em qualquer instrução, ou em uma linha do código quando roda no seu computador, e mostra os registradores, a memória e até onde a pilha chegou.
 - **Ele escreve a papelada.** A lista de compras, as ligações e o esquema acima saíram dele.
+- **Ele testa o projeto como uma pessoa faria.** [tests/maestro.yaml](tests/maestro.yaml) toca no teclado, gira o botão, aperta os botões e diz o que tem de ser ouvido (em inglês). Um passo do [CI](.github/workflows/ci.yml) roda tudo isso, sem placa.
 - **Um assistente de IA também pode usá-lo**, por [MCP](https://github.com/3dneweraai/protobench/blob/main/docs/mcp.md): montar um circuito, rodar e ler cada pino. A prova no CI entra por essa mesma porta.
 - **Um projeto são alguns arquivos em um repositório seu**, como este. Nada fica guardado em outro lugar.
 

@@ -15,7 +15,7 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).parent.parent
-sys.path[:0] = [str(ROOT / "model"), str(ROOT / "test"), str(ROOT / "tools")]
+sys.path[:0] = [str(ROOT / "model"), str(ROOT / "tests"), str(ROOT / "tools")]
 import copied  # noqa: E402
 import draw  # noqa: E402
 import proof  # noqa: E402

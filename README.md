@@ -193,6 +193,7 @@ And this is the chip stopped in the middle of its attention, about to write down
 - **It looks at the circuit while you build**, and says what would burn, what is loose and what to do about it. Here it finds nothing wrong.
 - **It stops the chip** at any instruction, or at a line of the code when it runs on your computer, and shows the registers, the memory and how deep the stack went.
 - **It writes the paperwork.** The shopping list, the wiring and the schematic above came out of it.
+- **It tries the project like a person would.** [tests/maestro.yaml](tests/maestro.yaml) plays the keypad, turns the knob, presses the buttons and says what must be heard. One step of [CI](.github/workflows/ci.yml) runs it, with no hardware.
 - **An AI assistant can use it too**, over [MCP](https://github.com/3dneweraai/protobench/blob/main/docs/mcp.md): build a circuit, run it, read every pin. The proof in CI goes in by that same door.
 - **A project is a few files in a repository of yours**, like this one. Nothing is kept anywhere else.
 

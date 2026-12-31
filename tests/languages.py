@@ -1,6 +1,6 @@
 """Every page here is in English and in Portuguese, and neither stays behind.
 
-    python3 test/languages.py
+    python3 tests/languages.py
 
 Each README.md has a README.pt-BR.md beside it, with as many titles, rows of
 tables, points, blocks of code and pictures, in the same order, and the same

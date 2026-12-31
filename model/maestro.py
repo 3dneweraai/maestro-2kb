@@ -5,7 +5,7 @@
     python3 model/maestro.py 42 --wav a.wav  to listen to
 
 It is written from the same description as the firmware and not from its code,
-with whole numbers only. test/proof.py asks both for the same tunes, and every
+with whole numbers only. tests/proof.py asks both for the same tunes, and every
 note, every length and every chance has to be the same.
 """
 

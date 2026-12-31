@@ -19,7 +19,7 @@ import sys
 import time
 
 ROOT = pathlib.Path(__file__).parent.parent
-sys.path.insert(0, str(ROOT / "test"))
+sys.path.insert(0, str(ROOT / "tests"))
 import proof  # noqa: E402
 
 WHOLE = re.compile(r"(tune|free) \d+|listening|more|less|forgot|you=\d+/\d+|pitch:.*,heat:\d+")

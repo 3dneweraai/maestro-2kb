@@ -1,6 +1,6 @@
 """Anyone can run it: the link of the README, asked for by a stranger.
 
-    python3 test/anyone.py
+    python3 tests/anyone.py
 
 Run where nobody knows it, such as in CI, it asks for the page, for the bench
 that the page loads and for the project, with no account. Each has to come at

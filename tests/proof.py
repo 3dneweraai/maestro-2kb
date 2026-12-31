@@ -1,6 +1,6 @@
 """Compares what a machine said with what the reference composes, note by note.
 
-    python3 test/proof.py heard.txt [more.txt ...]
+    python3 tests/proof.py heard.txt [more.txt ...]
 
 Each file is what came by the serial port of the chip: of simavr, of
 Protobench, of a real Uno, from its start. The reference is given the same
