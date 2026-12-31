@@ -186,8 +186,12 @@ O [Protobench](https://github.com/3dneweraai/protobench) é um simulador livre e
 | --- | --- |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/scope-dark-pt-BR.webp"><img alt="O osciloscópio do Protobench no pino D9: uma onda quadrada, com a frequência lida embaixo" src="docs/scope-light-pt-BR.webp"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/plotter-dark-pt-BR.webp"><img alt="O monitor serial do Protobench desenhando cinco curvas: altura, duração, chance, certeza e ousadia" src="docs/plotter-light-pt-BR.webp"></picture> |
 
+E este é o chip parado no meio da atenção, prestes a anotar quanto uma nota anterior importa. À esquerda, a linha do código; à direita, o que o chip tem na memória naquele instante:
+
+[![O código do Maestro no Protobench, parado em uma linha da atenção, com as variáveis do chip ao lado](docs/attention-pt-BR.webp)](docs/attention-pt-BR.webp)
+
 - **Ele olha o circuito enquanto você monta** e diz o que queimaria, o que está solto e o que fazer. Aqui ele não encontra nada errado.
-- **Ele para o chip** em qualquer instrução e mostra os registradores, a memória e até onde a pilha chegou.
+- **Ele para o chip** em qualquer instrução, ou em uma linha do código quando roda no seu computador, e mostra os registradores, a memória e até onde a pilha chegou.
 - **Ele escreve a papelada.** A lista de compras, as ligações e o esquema acima saíram dele.
 - **Um assistente de IA também pode usá-lo**, por [MCP](https://github.com/3dneweraai/protobench/blob/main/docs/mcp.md): montar um circuito, rodar e ler cada pino. A prova no CI entra por essa mesma porta.
 - **Um projeto são alguns arquivos em um repositório seu**, como este. Nada fica guardado em outro lugar.

@@ -186,8 +186,12 @@ It trains from nothing in some minutes on a laptop, with numpy alone, and writes
 | --- | --- |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/scope-dark.webp"><img alt="The oscilloscope of Protobench on pin D9: a square wave, with its frequency read under it" src="docs/scope-light.webp"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/plotter-dark.webp"><img alt="The serial monitor of Protobench drawing five curves: pitch, length, chance, sure and heat" src="docs/plotter-light.webp"></picture> |
 
+And this is the chip stopped in the middle of its attention, about to write down how much one earlier note matters. The line of the code is on the left, what the chip remembers at that instant on the right:
+
+[![The code of Maestro in Protobench, stopped at a line of the attention, with the variables of the chip beside it](docs/attention.webp)](docs/attention.webp)
+
 - **It looks at the circuit while you build**, and says what would burn, what is loose and what to do about it. Here it finds nothing wrong.
-- **It stops the chip** at any instruction, and shows the registers, the memory and how deep the stack went.
+- **It stops the chip** at any instruction, or at a line of the code when it runs on your computer, and shows the registers, the memory and how deep the stack went.
 - **It writes the paperwork.** The shopping list, the wiring and the schematic above came out of it.
 - **An AI assistant can use it too**, over [MCP](https://github.com/3dneweraai/protobench/blob/main/docs/mcp.md): build a circuit, run it, read every pin. The proof in CI goes in by that same door.
 - **A project is a few files in a repository of yours**, like this one. Nothing is kept anywhere else.
