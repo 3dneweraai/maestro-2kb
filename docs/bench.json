@@ -91,10 +91,12 @@
     "blue": 3,
     "brown": 1,
     "gray": 1,
-    "green": 3,
+    "green": 2,
     "orange": 2,
-    "purple": 2,
+    "pink": 1,
+    "purple": 1,
     "red": 5,
+    "teal": 1,
     "yellow": 3
    },
    "count": 36,
@@ -118,210 +120,210 @@
  "wiring": {
   "legs": [
    {
-    "in": "h1",
+    "in": "h18",
     "joined_to": [
      "D2"
     ],
     "leg": "KP1.R1"
    },
    {
-    "in": "h2",
+    "in": "h19",
     "joined_to": [
      "D3"
     ],
     "leg": "KP1.R2"
    },
    {
-    "in": "h3",
+    "in": "h20",
     "joined_to": [
      "D4"
     ],
     "leg": "KP1.R3"
    },
    {
-    "in": "h4",
+    "in": "h21",
     "joined_to": [
      "D5"
     ],
     "leg": "KP1.R4"
    },
    {
-    "in": "h5",
+    "in": "h22",
     "joined_to": [
      "D7"
     ],
     "leg": "KP1.C1"
    },
    {
-    "in": "h6",
+    "in": "h23",
     "joined_to": [
      "D8"
     ],
     "leg": "KP1.C2"
    },
    {
-    "in": "h7",
+    "in": "h24",
     "joined_to": [
      "D10"
     ],
     "leg": "KP1.C3"
    },
    {
-    "in": "h8",
+    "in": "h25",
     "joined_to": [
      "D11"
     ],
     "leg": "KP1.C4"
    },
    {
-    "in": "c2",
+    "in": "c1",
     "joined_to": [
      "GND"
     ],
     "leg": "OLED1.GND"
    },
    {
-    "in": "c3",
+    "in": "c2",
     "joined_to": [
      "5V"
     ],
     "leg": "OLED1.VCC"
    },
    {
-    "in": "c4",
+    "in": "c3",
     "joined_to": [
      "A5"
     ],
     "leg": "OLED1.SCL"
    },
    {
-    "in": "c5",
+    "in": "c4",
     "joined_to": [
      "A4"
     ],
     "leg": "OLED1.SDA"
    },
    {
-    "in": "c8",
+    "in": "c6",
     "joined_to": [
      "GND"
     ],
     "leg": "R1.1"
    },
    {
-    "in": "c9",
+    "in": "c7",
     "joined_to": [
      "A0"
     ],
     "leg": "R1.OUT"
    },
    {
-    "in": "c10",
+    "in": "c8",
     "joined_to": [
      "5V"
     ],
     "leg": "R1.2"
    },
    {
-    "in": "f13",
+    "in": "e13",
     "joined_to": [
      "A1"
     ],
     "leg": "S1.1"
    },
    {
-    "in": "e13",
+    "in": "f13",
     "joined_to": [
      "GND"
     ],
     "leg": "S1.2"
    },
    {
-    "in": "f16",
+    "in": "e10",
     "joined_to": [
      "A2"
     ],
     "leg": "S2.1"
    },
    {
-    "in": "e16",
+    "in": "f10",
     "joined_to": [
      "GND"
     ],
     "leg": "S2.2"
    },
    {
-    "in": "f19",
+    "in": "f16",
     "joined_to": [
      "D12"
     ],
     "leg": "S3.1"
    },
    {
-    "in": "e19",
+    "in": "e16",
     "joined_to": [
      "GND"
     ],
     "leg": "S3.2"
    },
    {
-    "in": "f22",
+    "in": "g2",
     "joined_to": [
      "D9"
     ],
     "leg": "R2.1"
    },
    {
-    "in": "e22",
+    "in": "g6",
     "joined_to": [
      "B1.+"
     ],
     "leg": "R2.2"
    },
    {
-    "in": "c22",
+    "in": "j6",
     "joined_to": [
      "R2.2"
     ],
     "leg": "B1.+"
    },
    {
-    "in": "c25",
+    "in": "T-6",
     "joined_to": [
      "GND"
     ],
     "leg": "B1.-"
    },
    {
-    "in": "f28",
+    "in": "f29",
     "joined_to": [
      "D6"
     ],
     "leg": "R3.1"
    },
    {
-    "in": "e28",
+    "in": "e29",
     "joined_to": [
      "PX1.DIN"
     ],
     "leg": "R3.2"
    },
    {
-    "in": "c27",
+    "in": "c28",
     "joined_to": [
      "5V"
     ],
     "leg": "PX1.VCC"
    },
    {
-    "in": "c28",
+    "in": "c29",
     "joined_to": [
      "R3.2"
     ],
     "leg": "PX1.DIN"
    },
    {
-    "in": "c29",
+    "in": "c30",
     "joined_to": [
      "GND"
     ],
@@ -332,132 +334,87 @@
    {
     "color": "brown",
     "from": "D2",
-    "to": "j1"
+    "to": "j18"
    },
    {
     "color": "red",
     "from": "D3",
-    "to": "j2"
+    "to": "j19"
    },
    {
     "color": "orange",
     "from": "D4",
-    "to": "j3"
+    "to": "j20"
    },
    {
     "color": "yellow",
     "from": "D5",
-    "to": "j4"
+    "to": "j21"
    },
    {
     "color": "green",
     "from": "D7",
-    "to": "j5"
+    "to": "j22"
    },
    {
     "color": "blue",
     "from": "D8",
-    "to": "j6"
+    "to": "j23"
    },
    {
     "color": "purple",
     "from": "D10",
-    "to": "j7"
+    "to": "j24"
    },
    {
     "color": "gray",
     "from": "D11",
-    "to": "j8"
-   },
-   {
-    "color": "green",
-    "from": "A1",
-    "to": "j13"
-   },
-   {
-    "color": "orange",
-    "from": "A2",
-    "to": "j16"
-   },
-   {
-    "color": "blue",
-    "from": "D12",
-    "to": "j19"
+    "to": "j25"
    },
    {
     "color": "yellow",
     "from": "D9",
-    "to": "j22"
+    "to": "j2"
    },
    {
-    "color": "purple",
+    "color": "pink",
     "from": "D6",
-    "to": "j28"
+    "to": "j29"
+   },
+   {
+    "color": "blue",
+    "from": "D12",
+    "to": "j16"
    },
    {
     "color": "yellow",
     "from": "A0",
-    "to": "a9"
+    "to": "a7"
    },
    {
     "color": "green",
-    "from": "A5",
-    "to": "a4"
+    "from": "A1",
+    "to": "a13"
+   },
+   {
+    "color": "orange",
+    "from": "A2",
+    "to": "a10"
    },
    {
     "color": "blue",
     "from": "A4",
-    "to": "a5"
+    "to": "a4"
    },
    {
-    "color": "black",
-    "from": "a2",
-    "to": "B-2"
-   },
-   {
-    "color": "red",
-    "from": "a3",
-    "to": "B+3"
-   },
-   {
-    "color": "black",
-    "from": "a8",
-    "to": "B-8"
+    "color": "teal",
+    "from": "A5",
+    "to": "a3"
    },
    {
     "color": "red",
-    "from": "a10",
-    "to": "B+10"
-   },
-   {
-    "color": "black",
-    "from": "a13",
-    "to": "B-13"
-   },
-   {
-    "color": "black",
-    "from": "a16",
-    "to": "B-16"
-   },
-   {
-    "color": "black",
-    "from": "a19",
-    "to": "B-19"
-   },
-   {
-    "color": "black",
-    "from": "a25",
-    "to": "B-25"
-   },
-   {
-    "color": "red",
-    "from": "a27",
-    "to": "B+27"
-   },
-   {
-    "color": "black",
-    "from": "a29",
-    "to": "B-29"
+    "from": "5V",
+    "to": "B+1"
    },
    {
     "color": "black",
@@ -465,9 +422,54 @@
     "to": "B-1"
    },
    {
+    "color": "black",
+    "from": "GND3",
+    "to": "T-1"
+   },
+   {
+    "color": "black",
+    "from": "a1",
+    "to": "B-2"
+   },
+   {
     "color": "red",
-    "from": "5V",
+    "from": "a2",
     "to": "B+2"
+   },
+   {
+    "color": "black",
+    "from": "a6",
+    "to": "B-6"
+   },
+   {
+    "color": "red",
+    "from": "a8",
+    "to": "B+8"
+   },
+   {
+    "color": "black",
+    "from": "a16",
+    "to": "B-16"
+   },
+   {
+    "color": "red",
+    "from": "a28",
+    "to": "B+28"
+   },
+   {
+    "color": "black",
+    "from": "a30",
+    "to": "B-30"
+   },
+   {
+    "color": "black",
+    "from": "j13",
+    "to": "T-13"
+   },
+   {
+    "color": "black",
+    "from": "j10",
+    "to": "T-10"
    }
   ]
  }

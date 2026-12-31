@@ -131,36 +131,36 @@ What to buy, as Protobench lists it from the bench:
 
 | Part | Leg | Hole | Goes to |
 | --- | --- | --- | --- |
-| Keypad KP1 | R1 | h1 | D2 |
-| Keypad KP1 | R2 | h2 | D3 |
-| Keypad KP1 | R3 | h3 | D4 |
-| Keypad KP1 | R4 | h4 | D5 |
-| Keypad KP1 | C1 | h5 | D7 |
-| Keypad KP1 | C2 | h6 | D8 |
-| Keypad KP1 | C3 | h7 | D10 |
-| Keypad KP1 | C4 | h8 | D11 |
-| Display OLED1 | GND | c2 | GND |
-| Display OLED1 | VCC | c3 | 5V |
-| Display OLED1 | SCL | c4 | A5 |
-| Display OLED1 | SDA | c5 | A4 |
-| Potentiometer R1 | 1 | c8 | GND |
-| Potentiometer R1 | OUT | c9 | A0 |
-| Potentiometer R1 | 2 | c10 | 5V |
-| Button S1 | 1 | f13 | A1 |
-| Button S1 | 2 | e13 | GND |
-| Button S2 | 1 | f16 | A2 |
-| Button S2 | 2 | e16 | GND |
-| Button S3 | 1 | f19 | D12 |
-| Button S3 | 2 | e19 | GND |
-| Resistor R2 | 1 | f22 | D9 |
-| Resistor R2 | 2 | e22 | B1.+ |
-| Buzzer B1 | + | c22 | R2.2 |
-| Buzzer B1 | - | c25 | GND |
-| Resistor R3 | 1 | f28 | D6 |
-| Resistor R3 | 2 | e28 | PX1.DIN |
-| Lights PX1 | VCC | c27 | 5V |
-| Lights PX1 | DIN | c28 | R3.2 |
-| Lights PX1 | GND | c29 | GND |
+| Keypad KP1 | R1 | h18 | D2 |
+| Keypad KP1 | R2 | h19 | D3 |
+| Keypad KP1 | R3 | h20 | D4 |
+| Keypad KP1 | R4 | h21 | D5 |
+| Keypad KP1 | C1 | h22 | D7 |
+| Keypad KP1 | C2 | h23 | D8 |
+| Keypad KP1 | C3 | h24 | D10 |
+| Keypad KP1 | C4 | h25 | D11 |
+| Display OLED1 | GND | c1 | GND |
+| Display OLED1 | VCC | c2 | 5V |
+| Display OLED1 | SCL | c3 | A5 |
+| Display OLED1 | SDA | c4 | A4 |
+| Potentiometer R1 | 1 | c6 | GND |
+| Potentiometer R1 | OUT | c7 | A0 |
+| Potentiometer R1 | 2 | c8 | 5V |
+| Button S1 | 1 | e13 | A1 |
+| Button S1 | 2 | f13 | GND |
+| Button S2 | 1 | e10 | A2 |
+| Button S2 | 2 | f10 | GND |
+| Button S3 | 1 | f16 | D12 |
+| Button S3 | 2 | e16 | GND |
+| Resistor R2 | 1 | g2 | D9 |
+| Resistor R2 | 2 | g6 | B1.+ |
+| Buzzer B1 | + | j6 | R2.2 |
+| Buzzer B1 | - | T-6 | GND |
+| Resistor R3 | 1 | f29 | D6 |
+| Resistor R3 | 2 | e29 | PX1.DIN |
+| Lights PX1 | VCC | c28 | 5V |
+| Lights PX1 | DIN | c29 | R3.2 |
+| Lights PX1 | GND | c30 | GND |
 
 <!--/t-->
 
