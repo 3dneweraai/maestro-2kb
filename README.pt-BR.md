@@ -6,7 +6,7 @@
 
 **Um Arduino Uno que compõe música com um transformer, nota por nota, e toca enquanto pensa.**
 
-[**▶ Rode no navegador**](https://paginas.leandroferreira.me/protobench/?open=3dneweraai/maestro-2kb), sem placa, sem conta e sem instalar nada.
+**Ele roda no navegador**, sem placa. A página que abre para todo mundo está a caminho: hoje ela pede login, então o link entra aqui quando não pedir mais.
 
 [![CI](https://github.com/3dneweraai/maestro-2kb/actions/workflows/ci.yml/badge.svg)](https://github.com/3dneweraai/maestro-2kb/actions/workflows/ci.yml)
 [![Código: MIT ou Apache-2.0](https://img.shields.io/badge/c%C3%B3digo-MIT%20ou%20Apache--2.0-blue)](#licenças)
@@ -196,7 +196,7 @@ Ele está no começo: ainda não há versão para baixar, então roda no navegad
 
 ## Mude, e ajude
 
-[Abra a bancada](https://paginas.leandroferreira.me/protobench/?open=3dneweraai/maestro-2kb) e conecte uma conta do GitHub. O que você mudar vira um projeto seu, no seu repositório, e este fica como está.
+Abra a bancada no Protobench e conecte uma conta do GitHub. O que você mudar vira um projeto seu, no seu repositório, e este fica como está.
 
 - **Maestro:** toque em um Uno de verdade, ensine outra música ou faça uma nota gastar menos memória. [Issues](https://github.com/3dneweraai/maestro-2kb/issues) e pull requests são bem-vindos; `make prove` diz se as notas continuam certas.
 - **Protobench:** uma peça ou ferramenta nova fica quase toda em arquivos próprios. [Veja como criar uma](https://github.com/3dneweraai/protobench/blob/main/docs/adding-a-feature.md) (em inglês).
