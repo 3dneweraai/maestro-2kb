@@ -12,6 +12,10 @@
 [![Code: MIT or Apache-2.0](https://img.shields.io/badge/code-MIT%20or%20Apache--2.0-blue)](#licenses)
 [![Hardware: CERN-OHL-P-2.0](https://img.shields.io/badge/hardware-CERN--OHL--P--2.0-blue)](LICENSE-CERN-OHL-P)
 
+<img alt="The bench playing: the display draws the melody note by note, the lights change with each one, and dots of current run along the wires" src="docs/playing.webp">
+
+<sub>Twelve seconds as Protobench draws them, without the sound. The display tells the note and how likely it was, the lights where the attention went, and the dots are the current in the wires.</sub>
+
 The chip has 2,048 bytes of memory and multiplies one byte by another. In it runs what is behind the large language models, small: embeddings, two layers of self-attention with a cache of keys and values, neurons, a softmax and a roll of the die. It learned from the melodies of Bach chorales and old hymn tunes, and no tune is stored in it.
 
 - **Watch what it looks at.** The display draws the melody and, under each note, how much attention it got. A strip of eight lights shows the same for the last notes.

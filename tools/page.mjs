@@ -2,7 +2,7 @@
 // way a stranger does, with this project on the bench.
 //
 //   node tools/page.mjs [--out FOLDER] [--seconds 12] [--size 1280x800]
-//                       [--local] [--page URL] [--do "wait 2; click 213 33; key h; shot name; frames 40 100 name"]
+//                       [--local] [--page URL] [--do "wait 2; click 213 33; key h; shot name; film 10 name"]
 //
 // With --local the files of the project come from this folder and not from
 // GitHub, so a change can be seen before it is pushed. With --serve FOLDER the
@@ -76,6 +76,7 @@ const socket = new WebSocket(tab.webSocketDebuggerUrl);
 await new Promise((open) => socket.addEventListener("open", open));
 
 let last = 0;
+let film;
 const waiting = new Map();
 const errors = [];
 const call = (method, params = {}) => new Promise((done) => {
@@ -109,6 +110,10 @@ socket.addEventListener("message", ({ data }) => {
   const message = JSON.parse(data);
   if (message.id) waiting.get(message.id)?.(message.result ?? {});
   if (message.method === "Fetch.requestPaused") answer(message.params);
+  if (message.method === "Page.screencastFrame") {
+    film?.push(message.params);
+    call("Page.screencastFrameAck", { sessionId: message.params.sessionId });
+  }
   if (message.method === "Runtime.exceptionThrown")
     errors.push(message.params.exceptionDetails.exception?.description ?? "exception");
   if (message.method === "Runtime.consoleAPICalled" && message.params.type === "error")
@@ -196,12 +201,23 @@ try {
         { type: "keyDown", ...what, ...(key.length === 1 && !Number(modifiers) ? { text: key } : {}) });
       await call("Input.dispatchKeyEvent", { type: "keyUp", ...what });
     },
-    async frames(count, ms, name) {
-      for (let n = 0; n < Number(count); n++) {
-        const next = pause(Number(ms));
-        await shoot(`${name}-${String(n).padStart(3, "0")}`);
-        await next;
+    // Every picture the page draws for so many seconds, and in NAME.txt when
+    // each was, as ffmpeg reads a list of pictures.
+    async film(seconds, name) {
+      film = [];
+      await call("Page.startScreencast", { format: "jpeg", quality: 95 });
+      await pause(Number(seconds) * 1000);
+      await call("Page.stopScreencast");
+      const shots = film;
+      film = undefined;
+      let list = "";
+      for (const [n, { data, metadata }] of shots.entries()) {
+        const file = `${name}-${String(n).padStart(4, "0")}.jpg`;
+        await writeFile(join(o.out, file), Buffer.from(data, "base64"));
+        const next = shots[n + 1]?.metadata.timestamp ?? metadata.timestamp + 0.05;
+        list += `file ${file}\nduration ${(next - metadata.timestamp).toFixed(4)}\n`;
       }
+      await writeFile(join(o.out, `${name}.txt`), list);
     },
   };
   for (const line of o.do.split(";").map((s) => s.trim()).filter(Boolean)) {

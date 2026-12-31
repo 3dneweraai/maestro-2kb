@@ -6,11 +6,12 @@
 # FOLDER is a build of the page, the folder web of Protobench after its
 # scripts/web.sh. Each picture is taken in light and dark, in English and in
 # Portuguese, in a browser with no window, and cut to the part that it shows.
+# `playing` is the animation, which has no words and is one for all.
 # With GPU=1 the browser draws with the graphics card, and it takes two minutes.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 web=$1; shift
-names=${*:-plotter scope}
+names=${*:-plotter scope playing}
 
 # The bench alone, and near: no parts to pick, no names, no measurements.
 alone="wait 2; click 67 32; click 1157 32; click 1407 32"
@@ -33,8 +34,17 @@ one() {
     || { cat "$out.txt"; return 1; }
   convert "$out/it.png" -crop "${cut[$name]}" +repage -quality 88 "docs/$name-$theme$tongue.webp"
 }
+# Twelve seconds of the bench playing, near the display and the lights.
+playing() {
+  local out=build/pictures/playing
+  node tools/page.mjs --serve "$web" --size 1440x900 --seconds 0 --dark --out "$out" \
+    --do "$alone; wheel 700 420 -400; move 200 860; wait 6; film 12 f"
+  ffmpeg -v error -y -f concat -i "$out/f.txt" -loop 0 -c:v libwebp_anim -quality 55 \
+    -vf "fps=12,crop=1090:560:310:130,scale=860:-2:flags=lanczos" docs/playing.webp
+}
 mkdir -p build/pictures
 for name in $names; do
+  if [ "$name" = playing ]; then playing; continue; fi
   waits=()
   for theme in light dark; do
     for tongue in "" -pt-BR; do one "$name" $theme "$tongue" & waits+=($!); done

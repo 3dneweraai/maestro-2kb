@@ -12,6 +12,10 @@
 [![Código: MIT ou Apache-2.0](https://img.shields.io/badge/c%C3%B3digo-MIT%20ou%20Apache--2.0-blue)](#licenças)
 [![Hardware: CERN-OHL-P-2.0](https://img.shields.io/badge/hardware-CERN--OHL--P--2.0-blue)](LICENSE-CERN-OHL-P)
 
+<img alt="A bancada tocando: o display desenha a melodia nota por nota, as luzes mudam a cada uma, e pontos de corrente correm pelos fios" src="docs/playing.webp">
+
+<sub>Doze segundos como o Protobench os desenha, sem o som. O display diz a nota e a chance que ela tinha, as luzes mostram para onde foi a atenção, e os pontos são a corrente nos fios.</sub>
+
 O chip tem 2.048 bytes de memória e só multiplica um byte por outro. Nele roda, em tamanho pequeno, o que está por trás dos grandes modelos de linguagem: embeddings, duas camadas de autoatenção com cache de chaves e valores, neurônios, um softmax e um sorteio. Ele aprendeu com melodias de corais de Bach e de hinos antigos, e nenhuma música está gravada nele.
 
 - **Veja para onde ele olha.** O display desenha a melodia e, embaixo de cada nota, quanta atenção ela recebeu. Uma fita de oito luzes mostra o mesmo para as últimas notas.
