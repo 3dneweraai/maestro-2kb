@@ -9,7 +9,9 @@
 // page is not the published one but a build of it in that folder, served to
 // this machine alone, and opened with an account made up for it, as the tests
 // of Protobench do: the panels are there, and GitHub is never spoken to. Every note the page
-// asks the sound of the browser for is written down, with when.
+// asks the sound of the browser for is written down, with when, and the step
+// "listen 10 name" records what comes out. With --stranger the browser keeps the
+// page silent until a click, as everyone's does.
 
 import { spawn } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -29,6 +31,7 @@ const { values: o } = parseArgs({ options: {
   dark: { type: "boolean", default: false },
   language: { type: "string", default: "en" },
   open: { type: "string", default: "3dneweraai/maestro-2kb" },
+  stranger: { type: "boolean", default: false },
   do: { type: "string", default: "" },
 } });
 const root = new URL("../", import.meta.url).pathname;
@@ -57,7 +60,7 @@ const chrome = spawn(process.env.CHROME ?? "google-chrome", [
   "--headless=new", "--no-sandbox", ...(process.env.GPU
     ? ["--use-angle=gl-egl", "--enable-gpu", "--ignore-gpu-blocklist"]
     : ["--enable-unsafe-swiftshader", "--use-angle=swiftshader"]),
-  "--autoplay-policy=no-user-gesture-required", "--mute-audio", `--window-size=${width},${height}`,
+  ...(o.stranger ? [] : ["--autoplay-policy=no-user-gesture-required"]), "--mute-audio", `--window-size=${width},${height}`,
   ...(server ? ["--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1"] : []),
   "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank",
 ]);
@@ -142,6 +145,19 @@ try {
       if (value > 100 && value < 2000 && notes.at(-1)?.[1] !== value) notes.push([performance.now(), value]);
       return note.call(this, value, ...rest);
     };
+    // What goes to the speakers goes to a tape too, while one is rolling.
+    const connect = AudioNode.prototype.connect;
+    AudioNode.prototype.connect = function (to, ...rest) {
+      if (to === this.context.destination) {
+        if (!sound.tap) {
+          sound.tap = this.context.createScriptProcessor(4096, 1, 1);
+          sound.tap.onaudioprocess = ({ inputBuffer }) => sound.tape?.push(...inputBuffer.getChannelData(0));
+          connect.call(sound.tap, to);
+        }
+        connect.call(this, sound.tap);
+      }
+      return connect.call(this, to, ...rest);
+    };
     const loud = AudioParam.prototype.setTargetAtTime;
     AudioParam.prototype.setTargetAtTime = function (value, ...rest) {
       if (value > 0) window.sound.loud++;
@@ -200,6 +216,20 @@ try {
       await call("Input.dispatchKeyEvent",
         { type: "keyDown", ...what, ...(key.length === 1 && !Number(modifiers) ? { text: key } : {}) });
       await call("Input.dispatchKeyEvent", { type: "keyUp", ...what });
+    },
+    // What comes out of the page for so many seconds, to hear it: NAME.wav.
+    async listen(seconds, name) {
+      const rate = await evaluate("sound.tape = []; sound.contexts[0]?.sampleRate ?? 48000");
+      await pause(Number(seconds) * 1000);
+      const heard = Buffer.from(await evaluate(`{ const t = Int16Array.from(sound.tape, (v) => v * 32767);
+        sound.tape = undefined; let s = ""; for (const b of new Uint8Array(t.buffer)) s += String.fromCharCode(b); btoa(s); }`), "base64");
+      const head = Buffer.alloc(44);
+      head.write("RIFF"); head.writeUInt32LE(36 + heard.length, 4); head.write("WAVEfmt ", 8);
+      [[16, 16, 4], [1, 20, 2], [1, 22, 2], [rate, 24, 4], [rate * 2, 28, 4], [2, 32, 2], [16, 34, 2]]
+        .forEach(([value, at, size]) => head.writeUIntLE(value, at, size));
+      head.write("data", 36); head.writeUInt32LE(heard.length, 40);
+      await writeFile(join(o.out, `${name}.wav`), Buffer.concat([head, heard]));
+      console.log(`${name}: ${(heard.length / 2 / rate).toFixed(1)} s of sound, ${await evaluate("sound.contexts.map((c) => c.state).join()")}`);
     },
     // Where the page spends its time for so many seconds, as Chrome keeps it,
     // and how many pictures it drew and how long the longest took.
