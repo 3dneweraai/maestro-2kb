@@ -14,7 +14,7 @@ permissions:
 
 env:
   # The Protobench this was proved with, built from its source.
-  PROTOBENCH: 2945f4d6aefda078ccf1d6004eb89c6ed2cbb620
+  PROTOBENCH: 066c00b3e4d8566485db15f1bca2b15694a1d62e
 
 jobs:
   chip:
@@ -97,6 +97,13 @@ jobs:
           mkdir -p ~/protobench
           cp source/target/release/protobench ~/protobench/
       - run: ~/protobench/protobench --version
+      # The same circuit as the tool would lay it, to look at.
+      - run: |
+          python3 tools/arrange.py ~/protobench/protobench
+          for way in on-a-breadboard direct; do
+            ~/protobench/protobench shot build/protobench/$way.png \
+              build/protobench/$way/project.json --at 9000 --size 2400x1500
+          done
       # What to buy, how to wire it, the schematic and the numbers of the README
       # are the ones it tells.
       - run: |
@@ -110,3 +117,10 @@ jobs:
         with:
           name: heard-from-protobench
           path: build/protobench
+      # The tool itself, for the pictures of its window.
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: protobench
+          path: ~/protobench/protobench
+          retention-days: 3
