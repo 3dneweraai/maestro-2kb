@@ -201,6 +201,26 @@ try {
         { type: "keyDown", ...what, ...(key.length === 1 && !Number(modifiers) ? { text: key } : {}) });
       await call("Input.dispatchKeyEvent", { type: "keyUp", ...what });
     },
+    // Where the page spends its time for so many seconds, as Chrome keeps it,
+    // and how many pictures it drew and how long the longest took.
+    async profile(seconds, name) {
+      await call("Profiler.enable");
+      await call("Profiler.setSamplingInterval", { interval: 500 });
+      await evaluate(`{ window.drawn = []; let was; const tick = (now) => {
+        if (was) drawn.push(now - was); was = now; if (drawn) requestAnimationFrame(tick); };
+        requestAnimationFrame(tick); }`);
+      await shoot(`${name}-a`);
+      const from = Date.now();
+      await call("Profiler.start");
+      await pause(Number(seconds) * 1000);
+      const { profile: found } = await call("Profiler.stop");
+      const drawn = await evaluate("drawn");
+      await shoot(`${name}-b`);
+      console.log(`${name}: ${((Date.now() - from) / 1000).toFixed(2)} s, ${drawn.length} pictures, `
+        + `the longest ${Math.max(...drawn).toFixed(0)} ms`);
+      await writeFile(join(o.out, `${name}.cpuprofile`), JSON.stringify(found));
+    },
+    slower: async (times) => call("Emulation.setCPUThrottlingRate", { rate: Number(times) }),
     // Every picture the page draws for so many seconds, and in NAME.txt when
     // each was, as ffmpeg reads a list of pictures.
     async film(seconds, name) {
