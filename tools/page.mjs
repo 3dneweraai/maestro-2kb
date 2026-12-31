@@ -24,7 +24,7 @@ const { values: o } = parseArgs({ options: {
   size: { type: "string", default: "1280x800" },
   scale: { type: "string", default: "1" },
   local: { type: "boolean", default: false },
-  page: { type: "string", default: "https://paginas.leandroferreira.me/protobench/" },
+  page: { type: "string", default: "https://3dneweraai.github.io/protobench/" },
   serve: { type: "string" },
   dark: { type: "boolean", default: false },
   language: { type: "string", default: "en" },
