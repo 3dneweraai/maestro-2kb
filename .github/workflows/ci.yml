@@ -83,7 +83,7 @@ jobs:
       # What a person hears and does, in tests/maestro.yaml. The first time it
       # builds Protobench, from the source of this commit of it, and keeps it.
       - id: protobench
-        uses: 3dneweraai/protobench@7c9c7b8f7b9fd5aa668d03de3a2fff97589edab7
+        uses: 3dneweraai/protobench@9de07f5dd8a132c180397cb44baab3195a95b088
         with: { project: . }
       - run: |
           sudo apt-get update
