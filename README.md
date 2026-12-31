@@ -6,7 +6,7 @@
 
 **An Arduino Uno that composes music with a transformer, note by note, and plays it while it thinks.**
 
-**It runs in the browser**, with no hardware. The page that opens it to everyone is on its way: today it asks for a sign-in, so the link comes here when it does not.
+[**▶ Run it in your browser**](https://3dneweraai.github.io/protobench/?open=3dneweraai/maestro-2kb), with no hardware, no account and nothing to install.
 
 [![CI](https://github.com/3dneweraai/maestro-2kb/actions/workflows/ci.yml/badge.svg)](https://github.com/3dneweraai/maestro-2kb/actions/workflows/ci.yml)
 [![Code: MIT or Apache-2.0](https://img.shields.io/badge/code-MIT%20or%20Apache--2.0-blue)](#licenses)
@@ -200,7 +200,7 @@ It is early: there is no version to download yet, so it runs in the browser or b
 
 ## Change it, and help
 
-Open the bench in Protobench and connect a GitHub account. What you change becomes a project of yours, in your own repository, and this one stays as it is.
+[Open the bench](https://3dneweraai.github.io/protobench/?open=3dneweraai/maestro-2kb) and connect a GitHub account. What you change becomes a project of yours, in your own repository, and this one stays as it is.
 
 - **Maestro:** play it on a real Uno, teach it other music, or make a note cost less memory. [Issues](https://github.com/3dneweraai/maestro-2kb/issues) and pull requests are welcome; `make prove` says if the notes are still right.
 - **Protobench:** a new part or tool is mostly files of its own. [Here is how to add one](https://github.com/3dneweraai/protobench/blob/main/docs/adding-a-feature.md).

@@ -72,6 +72,13 @@ jobs:
           docker run --rm -v "$PWD:/work" maestro-tools python3 model/score.py --at-most 3.55
           make prove
 
+  anyone:
+    name: Anyone can run it
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 test/anyone.py
+
   protobench:
     name: Protobench plays the same
     runs-on: ubuntu-latest
